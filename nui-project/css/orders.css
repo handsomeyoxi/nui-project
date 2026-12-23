@@ -1,1 +1,102 @@
 /* 管理者委託及訂單管理（orders.html）專用樣式　負責人：陳 */
+
+.list-toolbar {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 16px; flex-wrap: wrap;
+}
+.list-toolbar .tabs { margin-bottom: 16px; }
+.search-input {
+  padding: 8px 16px; border: 1px solid var(--gray-300);
+  border-radius: var(--radius-pill); background: var(--white); width: 220px;
+}
+.search-input:focus { outline: none; border-color: var(--black); }
+
+.table-wrap { padding: 0; overflow-x: auto; }
+.order-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.order-table th, .order-table td { padding: 16px 20px; text-align: left; font-size: 0.92rem; }
+.order-table th { font-weight: 500; color: var(--gray-500); border-bottom: 1px solid var(--gray-200); }
+.order-table tbody tr { border-bottom: 1px solid var(--gray-100); cursor: pointer; transition: background 0.15s; }
+.order-table tbody tr:hover { background: var(--gray-100); }
+.order-table tbody tr:last-child { border-bottom: 0; }
+.order-table td:last-child { text-align: right; }
+.empty-msg { padding: 32px; text-align: center; color: var(--gray-500); }
+
+/* 狀態標籤：依階段變色 */
+.status-badge {
+  display: inline-block; padding: 3px 12px; border-radius: var(--radius-pill);
+  font-size: 0.78rem; border: 1px solid var(--gray-300); color: var(--gray-700);
+  white-space: nowrap;
+}
+.status-badge.s1 { border-color: #b9c7d8; color: #3b5675; }
+.status-badge.s2 { border-color: #e2c98f; color: #8a6414; }
+.status-badge.s3 { border-color: #a9cbb8; color: var(--green); }
+.status-badge.s4 { background: var(--black); border-color: var(--black); color: var(--white); }
+
+/* ---------- 詳情 ---------- */
+.back-link {
+  background: none; border: 0; color: var(--gray-500); cursor: pointer;
+  font-size: 0.88rem; margin-bottom: 16px;
+}
+.back-link:hover { color: var(--black); }
+.detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.crumb { font-size: 0.8rem; color: var(--gray-500); }
+.detail-head h1 { font-size: 1.6rem; }
+.detail-head .sub { color: var(--gray-500); font-size: 0.88rem; }
+
+.detail-grid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+
+.spec-layout { display: grid; grid-template-columns: 220px 1fr; gap: 24px; margin-bottom: 24px; }
+.ref-image figcaption { text-align: center; font-size: 0.78rem; color: var(--gray-500); margin-top: 8px; }
+.ref-image img, .ref-image .placeholder { border-radius: 12px; aspect-ratio: 3 / 4; width: 100%; object-fit: cover; }
+
+.spec-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; align-content: start; }
+.spec-list dt { font-size: 0.78rem; color: var(--gray-500); }
+.spec-list dd { font-size: 1rem; font-weight: 500; }
+.spec-list .full { grid-column: 1 / -1; }
+
+.size-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.size-table td { padding: 10px 0; border-bottom: 1px solid var(--gray-100); font-size: 0.92rem; }
+.size-table td:last-child { text-align: right; }
+
+.note-box { background: var(--gray-100); border-radius: 12px; padding: 16px 18px; }
+.note-box h3 { font-size: 0.9rem; margin-bottom: 4px; }
+.note-box p { font-size: 0.92rem; color: var(--gray-700); }
+
+.price-box { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--gray-200); }
+.price-box div { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.92rem; color: var(--gray-700); }
+.price-box .total { color: var(--black); font-weight: 700; font-size: 1.3rem; padding-top: 12px; }
+
+/* ---------- 狀態更新 ---------- */
+.status-panel h2 { font-size: 1.05rem; margin-bottom: 16px; }
+.status-steps { list-style: none; margin-bottom: 20px; }
+.status-steps li { position: relative; padding: 0 0 18px 30px; font-size: 0.92rem; color: var(--gray-500); }
+.status-steps li::before {
+  content: ""; position: absolute; left: 3px; top: 6px;
+  width: 12px; height: 12px; border-radius: 50%; background: var(--gray-300);
+}
+.status-steps li::after {
+  content: ""; position: absolute; left: 8px; top: 20px; bottom: 0;
+  width: 2px; background: var(--gray-200);
+}
+.status-steps li:last-child::after { display: none; }
+.status-steps li.done { color: var(--ink); }
+.status-steps li.done::before { background: var(--black); }
+.status-steps li.current { color: var(--black); font-weight: 600; }
+.status-steps li.current::before { background: var(--green); box-shadow: 0 0 0 4px rgba(47, 125, 79, 0.18); }
+
+.field-label { display: block; font-size: 0.82rem; color: var(--gray-500); margin-bottom: 6px; }
+.select {
+  width: 100%; padding: 10px 16px; border: 1px solid var(--gray-300);
+  border-radius: var(--radius-pill); background: var(--white); margin-bottom: 12px;
+}
+.save-btn { width: 100%; }
+.hint { font-size: 0.75rem; color: var(--gray-500); margin-top: 10px; }
+
+@media (max-width: 1000px) {
+  .detail-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .spec-layout { grid-template-columns: 1fr; }
+  .ref-image { max-width: 240px; margin: 0 auto; }
+  .search-input { width: 100%; }
+}

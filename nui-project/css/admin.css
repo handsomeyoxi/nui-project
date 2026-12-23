@@ -1,1 +1,51 @@
 /* 管理者布料及庫存管理（admin.html）專用樣式　負責人：陳 */
+
+.admin-fabric-layout { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+
+.fabric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+
+.fabric-card {
+  background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius);
+  overflow: hidden; cursor: pointer; text-align: left; padding: 0;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.fabric-card:hover { box-shadow: var(--shadow); }
+.fabric-card.selected { border-color: var(--black); box-shadow: 0 0 0 1px var(--black); }
+.fabric-card .placeholder { aspect-ratio: 16 / 9; }
+.fabric-card .info { padding: 14px 16px; }
+.fabric-card h3 { font-size: 1rem; }
+.fabric-card h3 small { font-weight: 400; color: var(--gray-500); margin-left: 6px; font-size: 0.8rem; }
+.fabric-card .meta { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--gray-700); margin-top: 6px; }
+.stock-low { color: var(--red); font-weight: 600; }
+
+.edit-panel { position: sticky; top: 20px; }
+.edit-panel h2 { font-size: 1.05rem; margin-bottom: 16px; }
+.edit-empty { color: var(--gray-500); font-size: 0.9rem; }
+
+.edit-preview { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.swatch { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--gray-200); }
+.edit-preview p { font-size: 0.8rem; color: var(--gray-500); }
+
+.input {
+  width: 100%; padding: 10px 16px; border: 1px solid var(--gray-300);
+  border-radius: var(--radius-pill); background: var(--white);
+}
+.input:focus { outline: none; border-color: var(--black); }
+.input.invalid { border-color: var(--red); }
+.field-error { color: var(--red); font-size: 0.78rem; min-height: 1.2em; margin: 4px 0 10px 8px; }
+
+.stock-row { display: flex; gap: 8px; }
+.stock-row .input { text-align: center; }
+.step-btn {
+  flex: 0 0 42px; border: 1px solid var(--gray-300); background: var(--white);
+  border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+}
+.step-btn:hover { border-color: var(--black); }
+
+.edit-actions { display: flex; gap: 10px; margin-top: 8px; }
+.edit-actions .btn { flex: 1; }
+
+@media (max-width: 1000px) {
+  .admin-fabric-layout { grid-template-columns: 1fr; }
+  .edit-panel { position: static; }
+}

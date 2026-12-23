@@ -25,5 +25,8 @@
 - 風格：casual / formal / avant / street / minimal / japanese → gallery.html?style=street
 - 五階段狀態：已接收委託 → 設計確認完成 → 製作中 → 已出貨 → 已完成
 
+## 陳負責頁面的共用檔
+- css/chen-shared.css、js/chen-shared.js：orders / admin / materials / gallery / support / consultation 共用的樣式與小工具（暫定，首頁 common.css 上來後再對齊）
+
 ## 待放入
 - index.html 與首頁 CSS（安井）

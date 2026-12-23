@@ -5,11 +5,163 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>客戶支援中心｜NUI.</title>
   <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/chen-shared.css">
   <link rel="stylesheet" href="css/support.css">
 </head>
 <body>
   <!-- 客戶支援中心　負責人：陳 -->
+  <!-- 標「待確認」的聯絡管道與政策，組內確認後再改成正式內容，未確認前不可宣稱已提供 -->
 
-</body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">NUI.</a>
+      <button class="nav-toggle" aria-label="選單">☰</button>
+      <nav class="site-nav">
+        <a href="index.html">首頁</a>
+        <a href="upload.html">客製化設計</a>
+        <a href="materials.html">布料</a>
+        <a href="gallery.html">製作案例</a>
+        <a href="premium.html">Premium</a>
+        <a href="support.html" class="active">客戶支援</a>
+        <a href="account.html">會員中心</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <p class="eyebrow">Support</p>
+      <h1>有問題嗎？我們在這裡。</h1>
+      <p>從下單流程、尺寸測量到配送付款，這裡整理了委託時最常遇到的問題。</p>
+      <div class="faq-search">
+        <input type="search" id="faqSearch" placeholder="搜尋常見問題，例如：尺寸、付款">
+      </div>
+    </section>
+
+    <div class="support-layout">
+      <aside class="support-nav" id="supportNav">
+        <a href="#contact">聯絡方式</a>
+        <a href="#process">訂購流程</a>
+        <a href="#size">尺寸測量</a>
+        <a href="#fabric">布料選擇</a>
+        <a href="#upload">圖片上傳</a>
+        <a href="#price">預估價格</a>
+        <a href="#faq">常見問題</a>
+        <a href="#shipping">配送與付款</a>
+        <a href="#return">退換貨說明</a>
+      </aside>
+
+      <div class="support-content">
+        <section id="contact" class="support-section">
+          <h2>聯絡方式</h2>
+          <div class="contact-grid">
+            <div class="info-card"><h3>Email</h3><p class="pending">待確認</p></div>
+            <div class="info-card"><h3>客服時間</h3><p class="pending">待確認</p></div>
+            <div class="info-card"><h3>專人設計諮詢</h3><p><a href="consultation.html" class="text-link">了解諮詢服務 →</a></p></div>
+          </div>
+          <p class="note">目前沒有即時線上客服，聯絡管道確認後會公布在這裡。</p>
+        </section>
+
+        <section id="process" class="support-section">
+          <h2>訂購流程</h2>
+          <ol class="steps">
+            <li><strong>上傳設計圖</strong><span>選擇服裝類型，上傳手繪草圖、參考照片或 AI 生成的設計圖。</span></li>
+            <li><strong>選擇布料與尺寸</strong><span>挑選布料，填寫標準或自訂尺寸，補充其他需求。</span></li>
+            <li><strong>確認委託內容</strong><span>檢查設計、布料、尺寸與預估金額。</span></li>
+            <li><strong>填寫配送與付款</strong><span>輸入收件資訊並選擇付款方式，提交委託。</span></li>
+            <li><strong>追蹤製作進度</strong><span>到 <a href="account.html" class="text-link">會員中心</a> 查看委託狀態。</span></li>
+          </ol>
+          <p class="note">製作狀態依序為：已接收委託 → 設計確認完成 → 製作中 → 已出貨 → 已完成。提交委託後會先顯示「已接收委託」，設計確認後才會正式製作。</p>
+        </section>
+
+        <section id="size" class="support-section">
+          <h2>尺寸測量</h2>
+          <p>選擇自訂尺寸時，請穿著貼身衣物，用軟尺量測以下部位：</p>
+          <table class="data-table">
+            <thead><tr><th>部位</th><th>測量方式</th></tr></thead>
+            <tbody>
+              <tr><td>肩寬</td><td>從左肩骨端點量到右肩骨端點</td></tr>
+              <tr><td>胸圍</td><td>繞胸部最高點一圈，保持軟尺水平</td></tr>
+              <tr><td>腰圍</td><td>繞腰部最細處一圈</td></tr>
+              <tr><td>衣長</td><td>從肩頸交接處垂直量到想要的下襬位置</td></tr>
+              <tr><td>袖長</td><td>從肩骨端點沿手臂量到手腕</td></tr>
+              <tr><td>褲長</td><td>從腰部量到腳踝</td></tr>
+            </tbody>
+          </table>
+          <p class="note">不確定尺寸時，可以選擇 S／M／L／XL 標準尺寸。</p>
+        </section>
+
+        <section id="fabric" class="support-section">
+          <h2>布料選擇指南</h2>
+          <p>不同布料的保暖性、透氣性和垂墜感差很多，建議依季節和服裝類型挑選：</p>
+          <ul class="tips" id="fabricTips"><!-- 由 JS 依布料資料產生 --></ul>
+          <a href="materials.html" class="btn btn-outline btn-sm">查看完整布料介紹 →</a>
+        </section>
+
+        <section id="upload" class="support-section">
+          <h2>圖片上傳指南</h2>
+          <ul class="tips">
+            <li>支援 JPG、PNG、WEBP 格式。</li>
+            <li>可以上傳手繪草圖、參考照片或 AI 生成的設計圖。</li>
+            <li>每筆委託只限一個設計；顏色、版型、花紋請用參考圖與文字說明。</li>
+            <li>畫面清楚、正面完整的圖片，能讓設計確認更順利。</li>
+          </ul>
+        </section>
+
+        <section id="price" class="support-section">
+          <h2>預估價格</h2>
+          <p>預估金額 = 服裝基本價格 + 布料追加費用。實際金額以設計確認後為準。</p>
+          <div class="price-tables">
+            <table class="data-table">
+              <thead><tr><th>服裝類型</th><th>基本價格</th></tr></thead>
+              <tbody id="basePriceTable"></tbody>
+            </table>
+            <table class="data-table">
+              <thead><tr><th>布料</th><th>追加費用</th></tr></thead>
+              <tbody id="fabricPriceTable"></tbody>
+            </table>
+          </div>
+          <p class="note">價格為示意，正式價格以後端資料為準。</p>
+        </section>
+
+        <section id="faq" class="support-section">
+          <h2>常見問題</h2>
+          <div class="faq-list" id="faqList"><!-- 由 JS 產生 --></div>
+          <p class="empty-msg" id="faqEmpty" hidden>找不到相關問題，可以試試其他關鍵字。</p>
+        </section>
+
+        <section id="shipping" class="support-section">
+          <h2>配送與付款</h2>
+          <div class="contact-grid">
+            <div class="info-card"><h3>付款方式</h3><p>貨到付款、銀行轉帳、超商付款</p></div>
+            <div class="info-card"><h3>運費</h3><p class="pending">待確認</p></div>
+            <div class="info-card"><h3>製作與配送時間</h3><p class="pending">待確認</p></div>
+          </div>
+          <p class="note">提交委託時只記錄付款方式，網站不會直接扣款。</p>
+        </section>
+
+        <section id="return" class="support-section">
+          <h2>退換貨說明</h2>
+          <p>客製化服裝依每位顧客的設計與尺寸製作，退換貨規定<span class="pending-inline">待確認</span>，確定後會更新在這裡。</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>NUI. — Designed by you.</span>
+      <nav>
+        <a href="materials.html">布料介紹</a>
+        <a href="gallery.html">製作案例</a>
+        <a href="support.html">客戶支援</a>
+        <a href="consultation.html">專人設計諮詢</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/chen-shared.js"></script>
   <script src="js/support.js"></script>
+</body>
 </html>

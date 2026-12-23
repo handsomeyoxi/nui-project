@@ -3,14 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>管理者委託及訂單管理｜NUI.</title>
+  <title>訂單管理｜NUI. Admin</title>
   <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/chen-shared.css">
   <link rel="stylesheet" href="css/orders.css">
 </head>
-<body>
+<body class="admin-body">
   <!-- 管理者委託及訂單管理　負責人：陳 -->
+  <!-- 權限驗證、訂單資料讀取與狀態儲存由乙班以 JSP 處理 -->
 
-</body>
+  <header class="admin-topbar">
+    <a href="orders.html" class="logo">NUI.<small>ADMIN</small></a>
+    <div class="admin-user"><span>管理員</span><span class="avatar">A</span></div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <p class="side-label">管理後台</p>
+      <a href="orders.html" class="active">訂單管理</a>
+      <a href="admin.html">布料管理</a>
+      <hr>
+      <a href="index.html">返回首頁</a>
+      <a href="login.html">登出</a>
+    </aside>
+
+    <main class="admin-main">
+      <!-- 列表畫面 -->
+      <div id="listView">
+        <h1>訂單管理</h1>
+        <p class="sub">查看所有客製化服裝委託</p>
+
+        <div class="list-toolbar">
+          <div class="tabs" id="statusFilter"><!-- 由 JS 產生狀態篩選按鈕 --></div>
+          <input type="search" id="searchInput" class="search-input" placeholder="搜尋編號或會員">
+        </div>
+
+        <div class="panel table-wrap">
+          <table class="order-table">
+            <thead>
+              <tr>
+                <th>編號</th><th>會員</th><th>類型</th><th>金額</th><th>狀態</th><th>委託時間</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="orderTableBody"><!-- 由 JS 產生 --></tbody>
+          </table>
+          <p class="empty-msg" id="emptyMsg" hidden>沒有符合條件的委託。</p>
+        </div>
+      </div>
+
+      <!-- 詳情畫面 -->
+      <div id="detailView" hidden>
+        <button class="back-link" id="backBtn">← 返回訂單列表</button>
+
+        <div class="detail-head">
+          <div>
+            <p class="crumb">訂單管理 / <span id="crumbId"></span></p>
+            <h1 id="detailTitle"></h1>
+            <p class="sub" id="detailDate"></p>
+          </div>
+          <span class="status-badge" id="detailBadge"></span>
+        </div>
+
+        <div class="detail-grid">
+          <div class="panel">
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="specTab">服裝規格</button>
+              <button class="tab-btn" data-tab="shipTab">配送與付款</button>
+            </div>
+
+            <!-- 服裝規格 -->
+            <div class="tab-panel" id="specTab">
+              <div class="spec-layout">
+                <figure class="ref-image">
+                  <div id="refImage"></div>
+                  <figcaption>客戶上傳的參考圖片</figcaption>
+                </figure>
+                <dl class="spec-list" id="specList"></dl>
+              </div>
+
+              <table class="size-table" id="sizeTable"></table>
+
+              <div class="note-box">
+                <h3>客戶設計需求</h3>
+                <p id="detailNote"></p>
+              </div>
+            </div>
+
+            <!-- 配送與付款 -->
+            <div class="tab-panel" id="shipTab" hidden>
+              <dl class="spec-list" id="shipList"></dl>
+            </div>
+
+            <div class="price-box">
+              <div><span>服裝基本價格</span><span id="basePrice"></span></div>
+              <div><span>布料追加費用</span><span id="fabricExtra"></span></div>
+              <div><span>布料使用量</span><span id="fabricUsage"></span></div>
+              <div class="total"><span>訂單總金額</span><span id="totalPrice"></span></div>
+            </div>
+          </div>
+
+          <!-- 狀態更新 -->
+          <div class="panel status-panel">
+            <h2>製作狀態</h2>
+            <ol class="status-steps" id="statusSteps"></ol>
+
+            <label for="statusSelect" class="field-label">更新訂單狀態</label>
+            <select id="statusSelect" class="select"></select>
+            <button class="btn save-btn" id="saveStatusBtn">儲存狀態</button>
+            <p class="hint">狀態實際儲存由後端處理，此處為前端示意。</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
   <script src="js/mock-data.js"></script>
+  <script src="js/chen-shared.js"></script>
   <script src="js/orders.js"></script>
+</body>
 </html>

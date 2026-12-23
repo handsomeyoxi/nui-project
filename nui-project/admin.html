@@ -3,14 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>管理者布料及庫存管理｜NUI.</title>
+  <title>布料管理｜NUI. Admin</title>
   <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/chen-shared.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
-<body>
+<body class="admin-body">
   <!-- 管理者布料及庫存管理　負責人：陳 -->
+  <!-- 實際布料資料與儲存由乙班以 JSP 處理；不含供應商、銷售圖表、自動補貨 -->
 
-</body>
+  <header class="admin-topbar">
+    <a href="orders.html" class="logo">NUI.<small>ADMIN</small></a>
+    <div class="admin-user"><span>管理員</span><span class="avatar">A</span></div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <p class="side-label">管理後台</p>
+      <a href="orders.html">訂單管理</a>
+      <a href="admin.html" class="active">布料管理</a>
+      <hr>
+      <a href="index.html">返回首頁</a>
+      <a href="login.html">登出</a>
+    </aside>
+
+    <main class="admin-main">
+      <h1>布料管理</h1>
+      <p class="sub">管理六種布料的追加費用與庫存數量</p>
+
+      <div class="admin-fabric-layout">
+        <div class="fabric-grid" id="fabricGrid"><!-- 由 JS 產生布料卡片 --></div>
+
+        <form class="panel edit-panel" id="editForm" novalidate>
+          <h2>編輯布料</h2>
+          <p class="edit-empty" id="editEmpty">請先從左側選擇一種布料。</p>
+
+          <div id="editFields" hidden>
+            <div class="edit-preview">
+              <span class="swatch" id="editSwatch"></span>
+              <div>
+                <strong id="editName"></strong>
+                <p id="editCode"></p>
+              </div>
+            </div>
+
+            <label class="field-label" for="extraInput">追加費用（NT$）</label>
+            <input type="number" id="extraInput" class="input" min="0" step="50">
+            <p class="field-error" id="extraError"></p>
+
+            <label class="field-label" for="stockInput">庫存數量（單位）</label>
+            <div class="stock-row">
+              <button type="button" class="step-btn" data-step="-1" aria-label="減少">−</button>
+              <input type="number" id="stockInput" class="input" min="0" step="1">
+              <button type="button" class="step-btn" data-step="1" aria-label="增加">＋</button>
+            </div>
+            <p class="field-error" id="stockError"></p>
+
+            <div class="edit-actions">
+              <button type="button" class="btn btn-outline" id="resetBtn">還原</button>
+              <button type="submit" class="btn">儲存</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
   <script src="js/mock-data.js"></script>
+  <script src="js/chen-shared.js"></script>
   <script src="js/admin.js"></script>
+</body>
 </html>

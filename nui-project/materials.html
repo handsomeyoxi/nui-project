@@ -5,11 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>布料介紹｜NUI.</title>
   <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/chen-shared.css">
   <link rel="stylesheet" href="css/materials.css">
 </head>
 <body>
   <!-- 布料介紹　負責人：陳 -->
 
-</body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">NUI.</a>
+      <button class="nav-toggle" aria-label="選單">☰</button>
+      <nav class="site-nav">
+        <a href="index.html">首頁</a>
+        <a href="upload.html">客製化設計</a>
+        <a href="materials.html" class="active">布料</a>
+        <a href="gallery.html">製作案例</a>
+        <a href="premium.html">Premium</a>
+        <a href="support.html">客戶支援</a>
+        <a href="account.html">會員中心</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <p class="eyebrow">Our Materials</p>
+      <h1>從布料開始，創造你的風格。</h1>
+      <p>探索六種布料的質感、特性與適合的服裝，找到最貼近你設計想法的材質。</p>
+    </section>
+
+    <!-- 布料一覽 -->
+    <section>
+      <div class="tabs" id="categoryTabs">
+        <button class="tab-btn active" data-cat="all">全部</button>
+        <button class="tab-btn" data-cat="natural">天然纖維</button>
+        <button class="tab-btn" data-cat="synthetic">合成纖維</button>
+        <button class="tab-btn" data-cat="woven">特殊織法</button>
+      </div>
+      <div class="material-grid" id="materialGrid"><!-- 由 JS 產生 --></div>
+    </section>
+
+    <!-- 布料詳細 -->
+    <section class="material-detail" id="materialDetail"><!-- 由 JS 產生 --></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>NUI. — Designed by you.</span>
+      <nav>
+        <a href="materials.html">布料介紹</a>
+        <a href="gallery.html">製作案例</a>
+        <a href="support.html">客戶支援</a>
+        <a href="consultation.html">專人設計諮詢</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/chen-shared.js"></script>
   <script src="js/materials.js"></script>
+</body>
 </html>

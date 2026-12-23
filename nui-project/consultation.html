@@ -5,11 +5,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>專人設計諮詢｜NUI.</title>
   <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/chen-shared.css">
   <link rel="stylesheet" href="css/consultation.css">
 </head>
 <body>
   <!-- 專人設計諮詢　負責人：陳 -->
+  <!-- 不含預約、即時聊天、人工報價系統；聯絡方式確認後再更新 -->
 
-</body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">NUI.</a>
+      <button class="nav-toggle" aria-label="選單">☰</button>
+      <nav class="site-nav">
+        <a href="index.html">首頁</a>
+        <a href="upload.html">客製化設計</a>
+        <a href="materials.html">布料</a>
+        <a href="gallery.html">製作案例</a>
+        <a href="premium.html">Premium</a>
+        <a href="support.html">客戶支援</a>
+        <a href="account.html">會員中心</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="consult-hero">
+      <div class="container">
+        <p class="eyebrow">Personal Design</p>
+        <h1>把想法說出來，<br>我們陪你一起完成。</h1>
+        <p>不確定設計怎麼表達、布料怎麼選？設計師會協助你把模糊的想法整理成可以製作的設計。</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-light">聯絡設計師</a>
+          <a href="upload.html" class="btn btn-ghost">直接開始客製化</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section>
+        <h2 class="section-title">服務特色</h2>
+        <div class="feature-grid">
+          <div class="feature"><span class="num">01</span><h3>設計整理</h3><p>從草圖、照片或一句描述開始，協助整理成具體的版型與細節。</p></div>
+          <div class="feature"><span class="num">02</span><h3>布料建議</h3><p>依服裝類型、季節和預算，推薦最適合的布料。</p></div>
+          <div class="feature"><span class="num">03</span><h3>尺寸協助</h3><p>說明如何正確量身，避免做出來不合身。</p></div>
+          <div class="feature"><span class="num">04</span><h3>細節確認</h3><p>在正式製作前，和你一起確認剪裁、口袋、領型等細節。</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">適合對象</h2>
+        <ul class="target-list">
+          <li>有想法，但不知道怎麼畫成設計圖</li>
+          <li>第一次客製服裝，想先了解流程</li>
+          <li>對布料和版型沒有把握，想聽專業建議</li>
+          <li>需要特殊場合穿著，例如婚禮、面試、表演</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-title">諮詢流程</h2>
+        <ol class="flow">
+          <li><span>1</span><h3>聯絡我們</h3><p>簡單說明你想做的服裝。</p></li>
+          <li><span>2</span><h3>需求討論</h3><p>設計師了解你的風格、用途與預算。</p></li>
+          <li><span>3</span><h3>設計建議</h3><p>提供版型、布料與細節建議。</p></li>
+          <li><span>4</span><h3>開始委託</h3><p>確認方向後，回到客製化頁面送出委託。</p></li>
+        </ol>
+      </section>
+
+      <section class="prep">
+        <div>
+          <h2 class="section-title">諮詢前可以先準備</h2>
+          <p class="prep-desc">準備越完整，討論越有效率。勾選看看你準備了多少：</p>
+          <p class="prep-progress"><strong id="prepCount">0</strong> / <span id="prepTotal">0</span> 項已準備</p>
+          <div class="progress-bar"><div id="prepBar"></div></div>
+        </div>
+        <ul class="checklist" id="prepList">
+          <li><label><input type="checkbox"> 想做的服裝類型（外套、襯衫、褲子…）</label></li>
+          <li><label><input type="checkbox"> 參考圖片或手繪草圖</label></li>
+          <li><label><input type="checkbox"> 穿著場合與季節</label></li>
+          <li><label><input type="checkbox"> 喜歡的風格或顏色</label></li>
+          <li><label><input type="checkbox"> 大概的身形尺寸</label></li>
+          <li><label><input type="checkbox"> 預算範圍</label></li>
+        </ul>
+      </section>
+
+      <section id="contact" class="contact-box">
+        <h2>聯絡設計師</h2>
+        <p>聯絡管道確認後會公布在客戶支援中心。目前不提供線上預約與即時聊天。</p>
+        <div class="contact-actions">
+          <a href="support.html#contact" class="btn">查看聯絡方式</a>
+          <a href="customize.html" class="btn btn-outline">返回客製化</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>NUI. — Designed by you.</span>
+      <nav>
+        <a href="materials.html">布料介紹</a>
+        <a href="gallery.html">製作案例</a>
+        <a href="support.html">客戶支援</a>
+        <a href="consultation.html">專人設計諮詢</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/chen-shared.js"></script>
   <script src="js/consultation.js"></script>
+</body>
 </html>

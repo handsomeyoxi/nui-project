@@ -5,11 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>製作案例｜NUI.</title>
   <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/chen-shared.css">
   <link rel="stylesheet" href="css/gallery.css">
 </head>
 <body>
   <!-- 製作案例　負責人：陳 -->
+  <!-- 首頁六種風格入口請連到 gallery.html?style=代號（casual / formal / avant / street / minimal / japanese） -->
 
-</body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">NUI.</a>
+      <button class="nav-toggle" aria-label="選單">☰</button>
+      <nav class="site-nav">
+        <a href="index.html">首頁</a>
+        <a href="upload.html">客製化設計</a>
+        <a href="materials.html">布料</a>
+        <a href="gallery.html" class="active">製作案例</a>
+        <a href="premium.html">Premium</a>
+        <a href="support.html">客戶支援</a>
+        <a href="account.html">會員中心</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <p class="eyebrow">Gallery</p>
+      <h1>每一件，都從一個想法開始。</h1>
+      <p>依風格瀏覽設計靈感。以下圖片皆為設計示例，用來說明各種風格的方向，非實際完成作品。</p>
+    </section>
+
+    <!-- 風格介紹 -->
+    <section class="style-intro" id="styleIntro"><!-- 由 JS 產生 --></section>
+
+    <!-- 篩選 -->
+    <section>
+      <div class="filter-bar">
+        <div>
+          <p class="filter-label">風格</p>
+          <div class="tabs" id="styleFilter"></div>
+        </div>
+        <div class="filter-row">
+          <div>
+            <p class="filter-label">服裝類型</p>
+            <select id="typeFilter" class="filter-select"></select>
+          </div>
+          <div>
+            <p class="filter-label">顯示</p>
+            <div class="tabs" id="showFilter">
+              <button class="tab-btn active" data-show="all">全部</button>
+              <button class="tab-btn" data-show="featured">精選</button>
+              <button class="tab-btn" data-show="latest">最新作品</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="result-count" id="resultCount"></p>
+      <div class="case-grid" id="caseGrid"><!-- 由 JS 產生 --></div>
+      <p class="empty-msg" id="emptyMsg" hidden>這個條件下還沒有案例，換個篩選看看。</p>
+    </section>
+
+    <section class="gallery-cta">
+      <h2>有喜歡的風格了嗎？</h2>
+      <p>上傳你的參考圖，選擇布料與尺寸，開始打造屬於你的一件。</p>
+      <a href="upload.html" class="btn">開始客製化設計 →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>NUI. — Designed by you.</span>
+      <nav>
+        <a href="materials.html">布料介紹</a>
+        <a href="gallery.html">製作案例</a>
+        <a href="support.html">客戶支援</a>
+        <a href="consultation.html">專人設計諮詢</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/chen-shared.js"></script>
   <script src="js/gallery.js"></script>
+</body>
 </html>

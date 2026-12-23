@@ -1,1 +1,70 @@
 /* 客戶支援中心（support.html）專用樣式　負責人：陳 */
+
+.faq-search { margin-top: 24px; max-width: 480px; }
+.faq-search input {
+  width: 100%; padding: 12px 20px; border: 1px solid var(--gray-300);
+  border-radius: var(--radius-pill); background: var(--white);
+}
+.faq-search input:focus { outline: none; border-color: var(--black); }
+
+.support-layout { display: grid; grid-template-columns: 180px 1fr; gap: 48px; align-items: start; }
+.support-nav { position: sticky; top: 88px; display: flex; flex-direction: column; border-left: 1px solid var(--gray-200); }
+.support-nav a { padding: 6px 0 6px 16px; font-size: 0.88rem; color: var(--gray-500); margin-left: -1px; border-left: 2px solid transparent; }
+.support-nav a:hover { color: var(--black); }
+.support-nav a.active { color: var(--black); font-weight: 600; border-left-color: var(--black); }
+
+.support-section { padding: 0 0 48px; scroll-margin-top: 88px; }
+.support-section h2 { font-size: 1.35rem; margin-bottom: 14px; }
+.support-section > p { color: var(--gray-700); margin-bottom: 14px; }
+.note { font-size: 0.82rem; color: var(--gray-500); margin-top: 12px; }
+.text-link { text-decoration: underline; text-underline-offset: 3px; }
+
+.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.info-card { border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 18px; }
+.info-card h3 { font-size: 0.85rem; color: var(--gray-500); font-weight: 500; margin-bottom: 4px; }
+.pending { color: var(--gray-500); font-style: italic; }
+.pending-inline { color: var(--gray-500); font-style: italic; margin: 0 2px; }
+
+.steps { list-style: none; counter-reset: step; }
+.steps li {
+  counter-increment: step; position: relative; padding: 0 0 18px 48px;
+  display: flex; flex-direction: column;
+}
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0;
+  width: 30px; height: 30px; border-radius: 50%; background: var(--black); color: var(--white);
+  display: grid; place-items: center; font-size: 0.85rem;
+}
+.steps span { color: var(--gray-700); font-size: 0.92rem; }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.data-table th { text-align: left; font-weight: 500; color: var(--gray-500); padding: 10px 12px; border-bottom: 1px solid var(--gray-200); }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid var(--gray-100); }
+.price-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.tips { padding-left: 20px; margin-bottom: 16px; color: var(--gray-700); }
+.tips li { margin-bottom: 6px; }
+
+.faq-item { border-bottom: 1px solid var(--gray-200); }
+.faq-q {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: none; border: 0; padding: 16px 0; text-align: left; font-size: 0.98rem; cursor: pointer;
+}
+.faq-q .icon { transition: transform 0.25s; color: var(--gray-500); }
+.faq-item.open .icon { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.faq-item.open .faq-a { max-height: 200px; }
+.faq-a p { padding: 0 0 16px; color: var(--gray-700); font-size: 0.92rem; }
+.empty-msg { color: var(--gray-500); padding: 20px 0; }
+
+@media (max-width: 860px) {
+  .support-layout { grid-template-columns: 1fr; gap: 16px; }
+  .support-nav {
+    position: sticky; top: 64px; z-index: 10; flex-direction: row; overflow-x: auto;
+    background: var(--white); border-left: 0; border-bottom: 1px solid var(--gray-200); padding: 8px 0;
+  }
+  .support-nav a { white-space: nowrap; border-left: 0; padding: 4px 12px; margin: 0; }
+  .support-nav a.active { border-left: 0; }
+  .support-section { scroll-margin-top: 120px; }
+  .contact-grid, .price-tables { grid-template-columns: 1fr; }
+}

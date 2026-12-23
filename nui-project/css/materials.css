@@ -1,1 +1,35 @@
 /* 布料介紹（materials.html）專用樣式　負責人：陳 */
+
+.material-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.material-card { display: block; transition: transform 0.2s; }
+.material-card:hover { transform: translateY(-3px); }
+.material-card .placeholder { border-radius: var(--radius); margin-bottom: 10px; }
+.material-card.selected .placeholder { box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--black); }
+.material-card h3 { font-size: 1.05rem; }
+.material-card p { font-size: 0.85rem; color: var(--gray-500); }
+
+.material-detail { scroll-margin-top: 80px; border-top: 1px solid var(--gray-200); margin-top: 24px; padding-top: 48px; }
+.detail-card { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.detail-image { aspect-ratio: 4 / 3; border-radius: var(--radius); }
+.detail-text h2 { font-size: 2rem; margin-bottom: 6px; }
+.detail-text .tagline { color: var(--gray-500); margin-bottom: 14px; }
+.detail-text .extra { margin-top: 14px; font-weight: 600; }
+
+.detail-lower { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; margin-top: 40px; }
+.detail-lower h3 { font-size: 1rem; margin-bottom: 16px; }
+
+.score-row { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 0.88rem; }
+.score-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.score-bar span { height: 6px; border-radius: 3px; background: var(--gray-200); }
+.score-bar span.on { background: var(--black); }
+
+.garment-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.garment .placeholder { aspect-ratio: 3 / 4; border-radius: 12px; }
+.garment p { text-align: center; font-size: 0.85rem; margin-top: 6px; }
+
+.cta { margin-top: 32px; width: 100%; padding: 14px; }
+
+@media (max-width: 860px) {
+  .material-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .detail-card, .detail-lower { grid-template-columns: 1fr; gap: 24px; }
+}
