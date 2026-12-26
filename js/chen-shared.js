@@ -33,3 +33,11 @@ function showToast(message, type) {
 function formatPrice(n) {
   return "NT$" + Number(n).toLocaleString("en-US");
 }
+
+// 布料照片：images/fabrics/代號.jpg（例如 wool.jpg）
+// 照片還沒放進去時，會顯示布料代表色當作佔位
+function fabricPhoto(f, extraClass, inner) {
+  return '<div class="placeholder fabric-photo ' + (extraClass || "") + '" style="background:' + f.color + '">' +
+    '<img src="images/fabrics/' + f.code + '.jpg" alt="' + f.name + '布料" loading="lazy" onerror="this.remove()">' +
+    (inner || "") + "</div>";
+}

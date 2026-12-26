@@ -58,7 +58,7 @@ function renderGrid(cat) {
 
   document.getElementById("materialGrid").innerHTML = list.map(function (f) {
     return '<a href="#' + f.code + '" class="material-card' + (f.code === selected ? " selected" : "") + '">' +
-      '<div class="placeholder" style="background:' + f.color + '"></div>' +
+      fabricPhoto(f) +
       "<h3>" + f.en + "</h3>" +
       "<p>" + f.name + "｜" + FABRIC_INFO[f.code].tagline.replace(/。$/, "") + "</p>" +
       "</a>";
@@ -85,7 +85,7 @@ function renderDetail(code) {
 
   document.getElementById("materialDetail").innerHTML =
     '<div class="detail-card">' +
-      '<div class="detail-image placeholder" style="background:' + f.color + '"></div>' +
+      fabricPhoto(f, "detail-image") +
       '<div class="detail-text">' +
         '<p class="eyebrow">0' + index + " — " + info.catName + "</p>" +
         "<h2>" + f.en + ". " + f.name + "。</h2>" +

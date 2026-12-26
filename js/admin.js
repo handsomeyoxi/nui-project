@@ -11,7 +11,7 @@ function renderCards() {
   grid.innerHTML = FABRICS.map(function (f) {
     const low = f.stock < LOW_STOCK;
     return '<button type="button" class="fabric-card' + (f.code === selectedCode ? " selected" : "") + '" data-code="' + f.code + '">' +
-      '<div class="placeholder" style="background:' + f.color + '"></div>' +
+      fabricPhoto(f) +
       '<div class="info">' +
         "<h3>" + f.name + "<small>" + f.en + "</small></h3>" +
         '<div class="meta">' +
@@ -36,7 +36,8 @@ function selectFabric(code) {
 
   document.getElementById("editEmpty").hidden = true;
   document.getElementById("editFields").hidden = false;
-  document.getElementById("editSwatch").style.background = f.color;
+  const swatch = document.getElementById("editSwatch");
+  swatch.style.background = f.color + ' url("images/fabrics/' + f.code + '.jpg") center / cover';
   document.getElementById("editName").textContent = f.name + "　" + f.en;
   document.getElementById("editCode").textContent = "代號：" + f.code;
   document.getElementById("extraInput").value = f.extra;

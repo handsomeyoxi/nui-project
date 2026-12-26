@@ -107,6 +107,10 @@ section { padding: 40px 0; }
   background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 0.72rem;
 }
 
+.fabric-photo { position: relative; overflow: hidden; }
+.fabric-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fabric-photo > :not(img) { position: relative; }
+
 /* ---------- 前台頁尾 ---------- */
 .site-footer {
   margin-top: 64px; padding: 40px 0; border-top: 1px solid var(--gray-200);
