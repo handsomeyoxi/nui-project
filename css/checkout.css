@@ -1,1 +1,829 @@
 /* 配送及付款方式（checkout.html）專用樣式　負責人：大山 */
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body,
+h1,
+h2,
+p,
+fieldset {
+    margin: 0;
+}
+
+body {
+    color: #121212;
+    background: white;
+    font: 1rem/1.5 Arial, "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+input,
+button {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    border: 0;
+}
+
+svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+}
+
+.symbols {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+:focus-visible {
+    outline: 2px solid #262626;
+    outline-offset: 4px;
+}
+
+small {
+    color: #666;
+    font-size: .9rem;
+    font-weight: 400;
+}
+
+/* 頁首 */
+.top,
+main {
+    width: min(86%, 986px);
+    margin-inline: auto;
+}
+
+.top,
+nav,
+.home,
+.total,
+.option,
+h2 {
+    display: flex;
+    align-items: center;
+}
+
+.top {
+    min-height: 102px;
+    border-bottom: 1.5px solid #222;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 2.62rem;
+    line-height: 1;
+    letter-spacing: -.05em;
+}
+
+h1 {
+    font-size: 1.625rem;
+    padding-left: 28px;
+    margin-left: 34px;
+    border-left: 1px solid #ccc;
+    line-height: 1.35;
+}
+
+nav {
+    margin-left: auto;
+    gap: 36px;
+}
+
+#back:hover,
+#fillTest:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.home,
+#placeOrder,
+dialog button {
+    border-radius: 6px;
+    background: #111;
+    color: white;
+}
+
+.home {
+    gap: 9px;
+    padding: 10px 20px;
+}
+
+.home svg {
+    width: 18px;
+}
+
+.home:hover,
+#placeOrder:hover,
+dialog button:hover {
+    background: #333;
+}
+
+/* 配送資訊 */
+section {
+    margin-top: 48px;
+}
+
+h2 {
+    gap: 16px;
+    font-size: 1.55rem;
+    line-height: 1.3;
+    margin-bottom: 30px;
+}
+
+h2 em {
+    color: #646464;
+    font: italic 1.375rem Georgia, "Times New Roman", serif;
+}
+
+section h2::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #bebebe;
+    margin-left: 5px;
+}
+
+.shipping {
+    display: grid;
+    grid-template-columns: 158px 1fr;
+    padding-left: 16px;
+    align-items: center;
+    row-gap: 24px;
+}
+
+.shipping>label,
+.contact-title {
+    font-weight: 700;
+    font-size: 1.125rem;
+}
+
+.recipient {
+    max-width: 404px;
+}
+
+.input-box {
+    display: block;
+    position: relative;
+}
+
+.input-box svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #636363;
+}
+
+input:not([type=radio]) {
+    background: white;
+    border: 1px solid #bcbcbc;
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    border-radius: 6px;
+    padding: 0 15px;
+    font-size: 1rem;
+}
+
+.input-box input:not([type=radio]) {
+    padding-left: 47px;
+}
+
+input::placeholder {
+    color: #747474;
+    opacity: 1;
+}
+
+input:not([type=radio]):focus {
+    border-color: #282828;
+    outline: 1px solid #282828;
+    outline-offset: 0;
+}
+
+input:not([type=radio]):user-invalid {
+    border-color: #aa3529;
+}
+
+.contact-title {
+    align-self: end;
+    margin-bottom: 12px;
+}
+
+.contact-title small {
+    margin-left: 6px;
+}
+
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 62px 1fr;
+    align-items: end;
+}
+
+.contact .input-box {
+    margin-top: 10px;
+}
+
+.or {
+    text-align: center;
+    line-height: 52px;
+    color: #666;
+}
+
+/* 付款方式 */
+.payments {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    align-items: stretch;
+}
+
+.options {
+    padding-right: 30px;
+    display: flex;
+    gap: 11px;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.option {
+    gap: 18px;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 1.125rem;
+    min-height: 56px;
+}
+
+.option svg {
+    width: 23px;
+    height: 23px;
+}
+
+.option:hover {
+    background: #fafafa;
+}
+
+.option:has(input:checked) {
+    background: #f4f4f3;
+    font-weight: 700;
+}
+
+.option input {
+    margin: 0;
+    width: 19px;
+    height: 19px;
+    accent-color: black;
+    flex: none;
+    cursor: pointer;
+}
+
+.payment-detail {
+    padding-left: 38px;
+    border-left: 1px solid #d4d4d4;
+    display: grid;
+    align-items: center;
+}
+
+#paymentNote p {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+#paymentNote span,
+#testHint,
+#orderHint {
+    color: #616161;
+}
+
+fieldset {
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.card-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 2.3fr) minmax(124px, 1fr);
+    gap: 11px 20px;
+    align-items: center;
+}
+
+.card-fields label {
+    font-weight: 700;
+}
+
+#cardNumber,
+#cardCode {
+    letter-spacing: .045em;
+}
+
+#testHint {
+    margin: 15px 0 5px;
+    font-size: .94rem;
+}
+
+#fillTest {
+    min-height: 35px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 700;
+}
+
+/* 商品明細 */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+    padding: 0 16px;
+}
+
+th {
+    border-bottom: 1px solid #d5d5d5;
+    font-weight: 400;
+    font-size: .95rem;
+    color: #616161;
+    padding-bottom: 15px;
+}
+
+td {
+    padding-block: 21px;
+    font-size: 1.125rem;
+}
+
+tbody {
+    border-bottom: 1px solid #212121;
+}
+
+th:first-child,
+td:first-child {
+    width: 16%;
+    text-align: center;
+}
+
+th:nth-child(3),
+td:nth-child(3),
+th:last-child,
+td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+th:nth-child(4),
+td:nth-child(4) {
+    width: 16%;
+    text-align: center;
+}
+
+td img {
+    display: block;
+    margin: auto;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.product {
+    color: #626262;
+    font-size: 1rem;
+}
+
+.product strong {
+    color: #121212;
+    display: block;
+    font-size: 1.25rem;
+}
+
+.product span {
+    display: block;
+    margin-block: 6px;
+}
+
+.total {
+    justify-content: space-between;
+    padding: 22px 16px;
+    font-size: 1.38rem;
+    font-weight: 700;
+}
+
+.total strong {
+    font-size: 2.125rem;
+    letter-spacing: -.025em;
+}
+
+.submit-area {
+    text-align: center;
+    padding: 10px 0 42px;
+}
+
+#placeOrder {
+    height: 60px;
+    width: min(100%, 344px);
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: .1em;
+}
+
+#placeOrder:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+#orderHint {
+    margin-top: 14px;
+    font-size: .94rem;
+}
+
+dialog {
+    border: 1px solid #ddd;
+    color: inherit;
+    width: min(90%, 430px);
+    border-radius: 10px;
+    padding: 32px;
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 32%);
+}
+
+dialog h2 {
+    margin: 0 0 15px;
+    font-size: 1.4rem;
+}
+
+dialog p {
+    line-height: 1.8;
+}
+
+dialog button {
+    margin-top: 25px;
+    padding: 12px 20px;
+    width: 100%;
+}
+
+@media (max-width: 980px) {
+
+    .top,
+    main {
+        width: 91%;
+    }
+
+    .shipping {
+        grid-template-columns: 143px 1fr;
+        padding-left: 0;
+    }
+
+    .payments {
+        grid-template-columns: 35% 1fr;
+    }
+
+    .options {
+        padding-right: 16px;
+    }
+
+    .option {
+        gap: 12px;
+        padding-inline: 10px;
+        font-size: 1rem;
+    }
+
+    .payment-detail {
+        padding-left: 23px;
+    }
+
+    .contact {
+        grid-template-columns: 1fr 45px 1fr;
+    }
+
+    .card-fields {
+        gap: 10px 12px;
+    }
+
+    td,
+    th {
+        padding-inline: 8px;
+    }
+}
+
+/* 手機版將說明或卡片欄位放在目前選項下方 */
+@media (max-width: 760px) {
+
+    .top,
+    main {
+        width: min(calc(100% - 40px), 540px);
+    }
+
+    .top {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        min-height: 0;
+        border: 0;
+    }
+
+    .logo {
+        font-size: 1.94rem;
+    }
+
+    nav {
+        grid-area: 1 / 2;
+        gap: 18px;
+        font-size: .91rem;
+        padding: 16px 0;
+    }
+
+    .home {
+        padding: 8px 15px;
+    }
+
+    .home svg,
+    .or {
+        display: none;
+    }
+
+    h1 {
+        grid-column: 1 / -1;
+        padding: 23px 0 0;
+        margin: 0;
+        font-size: 1.5rem;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+    section {
+        margin-top: 36px;
+    }
+
+    h2 {
+        font-size: 1.19rem;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    h2 em {
+        font-size: 1.12rem;
+    }
+
+    .shipping,
+    .contact {
+        display: block;
+    }
+
+    .contact-title,
+    .shipping>label {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .shipping>.input-box {
+        margin-bottom: 20px;
+    }
+
+    .contact label {
+        display: block;
+        font-size: .92rem;
+        color: #505050;
+    }
+
+    .contact label+.or+label {
+        margin-top: 13px;
+    }
+
+    .contact .input-box {
+        margin-top: 5px;
+    }
+
+    .recipient {
+        max-width: none;
+    }
+
+    input:not([type=radio]) {
+        height: 46px;
+        padding-inline: 10px;
+    }
+
+    .input-box input:not([type=radio]) {
+        padding-left: 38px;
+    }
+
+    .input-box svg {
+        left: 11px;
+        width: 18px;
+    }
+
+    .payments {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .options {
+        display: contents;
+    }
+
+    .option {
+        gap: 12px;
+        min-height: 46px;
+        padding: 9px 11px;
+    }
+
+    .option svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .option:nth-child(1) {
+        order: 1;
+    }
+
+    .option:nth-child(2) {
+        order: 3;
+    }
+
+    .option:nth-child(3) {
+        order: 5;
+    }
+
+    .payment-detail {
+        order: 2;
+        padding: 10px 9px;
+        border-left: 0;
+    }
+
+    .payments:has(#credit:checked) .payment-detail {
+        order: 4;
+    }
+
+    .payments:has(#shop:checked) .payment-detail {
+        order: 6;
+    }
+
+    #paymentNote p {
+        display: none;
+    }
+
+    #paymentNote span,
+    #testHint {
+        font-size: .91rem;
+    }
+
+    .card-fields {
+        grid-template-columns: minmax(0, 1fr) 97px;
+    }
+
+    .card-fields label {
+        font-size: .94rem;
+    }
+
+    #cardNumber {
+        padding-left: 11px;
+        letter-spacing: normal;
+    }
+
+    #cardFields svg {
+        display: none;
+    }
+
+    #testHint {
+        margin-top: 11px;
+    }
+
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+    }
+
+    table,
+    tbody {
+        display: block;
+    }
+
+    tbody tr {
+        display: grid;
+        grid-template-columns: 78px auto 1fr auto;
+        gap: 9px;
+        padding-bottom: 18px;
+        align-items: center;
+    }
+
+    tbody td {
+        padding: 0;
+        font-size: .94rem;
+    }
+
+    td:first-child {
+        grid-row: 1 / 3;
+        width: auto;
+    }
+
+    td img {
+        width: 70px;
+        height: 94px;
+        margin: 0;
+    }
+
+    .product {
+        grid-column: 2 / -1;
+        font-size: .9rem;
+    }
+
+    .product strong {
+        font-size: 1.05rem;
+        margin-bottom: 10px;
+    }
+
+    .product span {
+        display: none;
+    }
+
+    td:nth-child(3),
+    td:nth-child(4) {
+        text-align: left;
+        font-size: .89rem;
+        color: #626262;
+        width: auto;
+    }
+
+    td:nth-child(4)::before {
+        content: "× ";
+    }
+
+    .total {
+        padding: 16px 0;
+        font-size: 1.125rem;
+    }
+
+    .total strong {
+        font-size: 1.55rem;
+    }
+
+    #placeOrder {
+        height: 50px;
+        width: 100%;
+        font-size: 1.0625rem;
+    }
+
+    .submit-area {
+        padding: 4px 0 30px;
+    }
+}
+
+@media (max-width: 405px) {
+    .card-fields {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .card-fields label:nth-child(2) {
+        grid-row: 3;
+        margin-top: 6px;
+    }
+
+    #cardCode {
+        width: 44%;
+    }
+
+    .product,
+    td:nth-child(3),
+    td:nth-child(4),
+    td:last-child {
+        font-size: .85rem;
+    }
+
+    tbody tr {
+        grid-template-columns: 69px auto 1fr auto;
+        gap: 6px;
+    }
+
+    td img {
+        width: 62px;
+        height: 84px;
+    }
+}
