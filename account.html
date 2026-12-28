@@ -1,16 +1,186 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>會員中心及訂單查詢｜NUI.</title>
-  <link rel="stylesheet" href="css/common.css">
-  <link rel="stylesheet" href="css/account.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>會員中心 | NUI</title>
+    <link rel="stylesheet" href="css/account.css">
+    <script src="js/account.js" defer></script>
 </head>
 <body>
-  <!-- 會員中心及訂單查詢　負責人：大山 -->
+    <!-- AI 輔助說明：依組員的兩張手稿，由 ChatGPT 協助規劃展開區和撰寫前端原型。 -->
+    <header class="topbar">
+        <a class="logo" href="index.html" aria-label="NUI 首頁">NUI</a>
+        <a class="home" href="index.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/>
+            </svg>回首頁
+        </a>
+    </header>
 
+    <main class="account">
+        <h1 class="sr-only">會員中心</h1>
+        <nav class="menu" aria-label="會員中心">
+            <a href="#profile" aria-current="page">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="7.5" r="4.25"/>
+                    <path d="M4 21a8 7 0 0 1 16 0"/>
+                </svg>個人資料
+            </a>
+            <a href="#history">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/>
+                </svg>歷史消費
+            </a>
+            <a href="#reviews">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 3h14q2 0 2 2v10q0 2-2 2h-9l-5.5 4v-4q-1.5-.2-1.5-2V5q0-2 2-2Z"/>
+                    <path d="M7.5 8h9m-9 4h5.5"/>
+                </svg>評論
+            </a>
+        </nav>
+        <svg class="frame" aria-hidden="true"><path/></svg>
+
+        <section class="panel" data-page="profile" aria-labelledby="profile-title">
+            <div class="heading">
+                <h2 id="profile-title">個人資料</h2>
+                <span lang="en">Profile</span>
+            </div>
+            <!-- 正式版由 JSP 依登入中的會員帶入資料。會員編號及身分只能查看。 -->
+            <form id="profile-form" method="post" autocomplete="off">
+                <div class="fields">
+                    <div class="pair member-info">
+                        <div>
+                            <span class="label">會員 ID</span>
+                            <strong id="member-id">NUI0008</strong>
+                        </div>
+                        <span class="member-type">一般會員</span>
+                    </div>
+                    <label class="full">姓名
+                        <input type="text" name="displayName" value="林以安" maxlength="40" placeholder="請輸入姓名">
+                    </label>
+                    <label>身高
+                        <span class="measurement">
+                            <input type="number" step="0.1" min="0.1" name="height" value="172" inputmode="decimal" aria-label="身高（公分）">
+                            <span>cm</span>
+                        </span>
+                    </label>
+                    <label>體重
+                        <span class="measurement">
+                            <input type="number" step="0.1" min="0.1" name="weight" value="62" inputmode="decimal" aria-label="體重（公斤）">
+                            <span>kg</span>
+                        </span>
+                    </label>
+                    <label>偏好布料
+                        <select name="fabric">
+                            <option value="">尚未設定</option>
+                            <optgroup label="天然纖維">
+                                <option>棉</option><option>亞麻</option><option selected>羊毛</option><option>絲綢</option>
+                            </optgroup>
+                            <optgroup label="合成纖維">
+                                <option>聚酯纖維</option><option>尼龍</option><option>彈性纖維</option>
+                            </optgroup>
+                            <optgroup label="其他材質">
+                                <option>絲絨</option><option>牛仔布</option><option>皮革</option>
+                            </optgroup>
+                        </select>
+                    </label>
+                    <label>偏好風格
+                        <select name="style">
+                            <option value="">尚未設定</option>
+                            <option>休閒風格</option><option>正式服裝</option><option>前衛時尚</option>
+                            <option>街頭風格</option><option selected>極簡風格</option><option>和風設計</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="actions">
+                    <span id="profile-result" role="status"></span>
+                    <button class="secondary" type="reset" hidden>取消變更</button>
+                    <button class="primary" type="submit">儲存變更</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel" data-page="history" aria-labelledby="history-title" hidden>
+            <div class="heading">
+                <h2 id="history-title">歷史消費紀錄</h2>
+                <span lang="en">Order history</span>
+                <span class="count" id="order-count"></span>
+            </div>
+            <div class="order-grid column-titles" aria-hidden="true">
+                <span>訂單編號</span><span>商品名稱</span><span>總價</span><span>目前狀態</span>
+            </div>
+            <div id="orders"></div>
+        </section>
+
+        <section class="panel" data-page="reviews" aria-labelledby="reviews-title" hidden>
+            <div class="heading">
+                <h2 id="reviews-title">評論與評分紀錄</h2>
+                <span lang="en">Reviews</span>
+                <span class="count" id="review-count"></span>
+            </div>
+            <p class="hint">訂單完成後，就可以為商品評分並留言。</p>
+            <div class="review-grid column-titles" aria-hidden="true">
+                <span>訂單與商品</span><span>分數</span><span>留言</span>
+            </div>
+            <div id="reviews"></div>
+            <p class="message" role="status" id="review-result"></p>
+        </section>
+    </main>
+    <p class="preview-note">前端預覽使用示範資料，重新整理後會還原。</p>
+    <noscript>請開啟 JavaScript，才能切換分頁及查看訂單。</noscript>
+
+    <!-- 一筆訂單使用一個 details，整列 summary 都能展開和收合。 -->
+    <template id="order-template">
+        <details class="order" name="member-orders">
+            <summary class="order-grid">
+                <span class="order-number"><i aria-hidden="true"></i><strong></strong></span>
+                <span class="product-name"></span>
+                <span class="total"><span class="sr-only">總價 </span><b></b></span>
+                <span class="status"></span>
+            </summary>
+            <div class="order-detail">
+                <div class="specs">
+                    <img class="product-photo" width="94" height="125" alt="">
+                    <dl>
+                        <div><dt>布料</dt><dd class="fabric"></dd></div>
+                        <div><dt>風格</dt><dd class="style"></dd></div>
+                        <div><dt>尺寸</dt><dd class="size"></dd></div>
+                    </dl>
+                    <dl>
+                        <div><dt>訂購日期</dt><dd class="date"></dd></div>
+                        <div><dt>單價</dt><dd class="unit-price"></dd></div>
+                        <div><dt>數量</dt><dd class="quantity"></dd></div>
+                    </dl>
+                </div>
+                <ol class="progress" aria-label="委託進度"></ol>
+                <div class="review-shortcut"><a href="#reviews">查看商品評論</a></div>
+            </div>
+        </details>
+    </template>
+
+    <!-- 直接顯示歷史分數和留言。編輯時才出現輸入欄位。 -->
+    <template id="review-template">
+        <article class="review" tabindex="-1">
+            <div class="review-grid">
+                <h3><span class="review-number"></span><span class="review-product"></span></h3>
+                <p class="score"></p>
+                <p class="comment"></p>
+                <button type="button" class="text-button" aria-expanded="false">編輯</button>
+            </div>
+            <form class="editor" method="post" hidden>
+                <label>分數（滿分 100）
+                    <input type="number" min="0" max="100" step="1" name="score" inputmode="numeric" required>
+                </label>
+                <label>留言
+                    <textarea rows="3" name="comment" maxlength="200" required placeholder="分享布料、版型或穿著感受"></textarea>
+                </label>
+                <div class="actions">
+                    <button class="secondary" type="button">取消</button>
+                    <button class="primary" type="submit">儲存評論</button>
+                </div>
+            </form>
+        </article>
+    </template>
 </body>
-  <script src="js/mock-data.js"></script>
-  <script src="js/account.js"></script>
 </html>
