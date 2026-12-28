@@ -1,15 +1,162 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>會員登入｜NUI.</title>
-  <link rel="stylesheet" href="css/common.css">
-  <link rel="stylesheet" href="css/login.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>會員登入 | NUI</title>
+    <link rel="stylesheet" href="css/account.css">
+    <script src="js/account.js" defer></script>
 </head>
 <body>
-  <!-- 會員登入　負責人：大山 -->
+    <!-- AI 輔助說明：ChatGPT 依組員提供的 NUI 會員頁 PDF 版面製作頁面結構、導覽與表單初稿。 -->
+    <header class="site-header">
+        <div class="wrap topbar">
+            <a class="wordmark" href="index.html" data-section="brand" aria-label="NUI 首頁">NUI</a>
+            <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="開啟選單">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-menu" id="main-menu" aria-label="主要選單">
+                <details>
+                    <summary>客製化服務</summary>
+                    <div class="submenu">
+                        <a href="upload.html" data-section="upload">上傳設計圖</a>
+                        <a href="customize.html" data-section="customize">選擇款式與布料</a>
+                        <a href="consultation.html" data-section="consultation">專人設計諮詢</a>
+                    </div>
+                </details>
+                <details>
+                    <summary>布料</summary>
+                    <div class="submenu">
+                        <a href="materials.html#natural" data-section="natural">天然纖維</a>
+                        <a href="materials.html#synthetic" data-section="synthetic">合成纖維</a>
+                        <a href="materials.html#other" data-section="other">其他材質</a>
+                    </div>
+                </details>
+                <details>
+                    <summary>製作案例</summary>
+                    <div class="submenu">
+                        <a href="gallery.html" data-section="gallery">全部作品</a>
+                        <a href="gallery.html#styles" data-section="styles">服裝風格</a>
+                        <a href="gallery.html#types" data-section="types">作品類型</a>
+                    </div>
+                </details>
+                <details>
+                    <summary>客戶支援</summary>
+                    <div class="submenu">
+                        <a href="support.html#faq" data-section="faq">常見問題</a>
+                        <a href="support.html#size" data-section="size">尺寸指南</a>
+                        <a href="support.html#shipping" data-section="shipping">配送資訊</a>
+                        <a href="support.html#contact" data-section="contact">聯絡我們</a>
+                    </div>
+                </details>
+                <a href="index.html#about_us" data-section="brand">關於我們</a>
+            </nav>
+            <a class="home-link" href="index.html">回首頁</a>
+        </div>
+    </header>
 
+    <main class="wrap member login">
+        <nav class="member-tabs" aria-label="會員選單">
+            <a href="login.html" aria-current="page">
+                <img src="img/member.svg" alt=""><span><span class="desktop-only">會員</span>登入</span>
+            </a>
+            <a href="register.html">
+                <img src="img/join.svg" alt=""><span><span class="desktop-only">會員</span>註冊</span>
+            </a>
+            <a href="premium.html" data-section="premium">
+                <img src="img/diamond.svg" alt=""><span>Premium 介紹</span>
+            </a>
+        </nav>
+
+        <section class="form-area" aria-labelledby="title">
+            <form action="login.jsp" method="post">
+                <h1 id="title" lang="en">Welcome back.</h1>
+                <p class="intro">登入你的 NUI 帳戶。</p>
+
+                <div class="field">
+                    <div class="label-row">
+                        <label for="username">帳號</label>
+                    </div>
+                    <div class="control">
+                        <input type="text" id="username" name="username" placeholder="Username"
+                               autocomplete="username" autocapitalize="none" spellcheck="false" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="label-row">
+                        <label for="password">密碼</label>
+                    </div>
+                    <div class="control">
+                        <input type="password" id="password" name="password" placeholder="Password"
+                               autocomplete="current-password" required>
+                        <button type="button" class="eye" aria-label="顯示密碼" aria-controls="password" aria-pressed="false">
+                            <img src="img/eye.svg" alt="">
+                        </button>
+                    </div>
+                </div>
+
+                <button class="submit" type="submit" disabled>登入</button>
+                <noscript>請啟用 JavaScript 以使用會員表單。</noscript>
+                <p class="feedback" role="status" aria-live="polite"></p>
+                <p class="switch">還沒有帳戶？ <a href="register.html">免費註冊</a></p>
+            </form>
+        </section>
+
+        <figure class="look">
+            <img class="photo" src="img/login.jpg" alt="水泥牆前的黑色綁帶長大衣" width="366" height="550">
+            <figcaption>
+                <span lang="en">Designed for you.</span>
+                <img class="needle" src="img/needle.svg" alt="">
+            </figcaption>
+        </figure>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-columns">
+                <div class="brand-info">
+                    <a class="wordmark" href="index.html" data-section="brand" aria-label="NUI 首頁">NUI</a>
+                    <p lang="en">Your idea. Your design. Your clothing.</p>
+                    <p>將理想中的服裝變成現實。</p>
+                    <div class="social-links">
+                        <button type="button" data-section="instagram" aria-label="Instagram"><img src="img/instagram.svg" alt=""></button>
+                        <button type="button" data-section="facebook" aria-label="Facebook"><img src="img/facebook.svg" alt=""></button>
+                        <a href="support.html#contact" data-section="contact" aria-label="電子郵件"><img src="img/mail.svg" alt=""></a>
+                    </div>
+                </div>
+                <div>
+                    <h2>客製化服務</h2>
+                    <a href="upload.html" data-section="upload">上傳設計圖</a>
+                    <a href="materials.html" data-section="materials">選擇布料</a>
+                    <a href="consultation.html" data-section="consultation">設計諮詢</a>
+                    <a href="gallery.html" data-section="gallery">製作案例</a>
+                </div>
+                <div>
+                    <h2>客戶支援</h2>
+                    <a href="support.html#faq" data-section="faq">常見問題</a>
+                    <a href="support.html#size" data-section="size">尺寸指南</a>
+                    <a href="support.html#shipping" data-section="shipping">配送資訊</a>
+                    <a href="support.html#contact" data-section="contact">聯絡我們</a>
+                </div>
+                <div>
+                    <h2>關於我們</h2>
+                    <a href="index.html#about_us" data-section="brand">品牌理念</a>
+                    <a href="support.html#terms" data-section="terms">服務條款</a>
+                    <a href="support.html#privacy" data-section="privacy">隱私權政策</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span lang="en">© 2026 NUI. All rights reserved.</span>
+                <span><img src="img/globe.svg" alt="">繁體中文</span>
+            </div>
+        </div>
+    </footer>
+
+    <dialog id="information" aria-labelledby="info-title">
+        <button class="close-dialog" type="button" aria-label="關閉">×</button>
+        <h2 id="info-title"></h2>
+        <p id="info-text"></p>
+        <a class="back-link" href="index.html#about_us" target="_blank" rel="noopener">前往 NUI 首頁</a>
+    </dialog>
 </body>
-  <script src="js/login.js"></script>
 </html>
