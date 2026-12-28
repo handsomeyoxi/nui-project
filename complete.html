@@ -1,15 +1,52 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>委託提交完成｜NUI.</title>
-  <link rel="stylesheet" href="css/common.css">
-  <link rel="stylesheet" href="css/complete.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>委託提交完成 | NUI</title>
+    <link rel="stylesheet" href="css/complete.css">
+    <script src="js/complete.js" defer></script>
 </head>
 <body>
-  <!-- 委託提交完成　負責人：大山 -->
+    <header>
+        <a class="logo" href="index.html" aria-label="NUI 首頁">NUI</a>
+    </header>
 
+    <main>
+        <h1>訂購成功<span>!!</span></h1>
+
+        <!-- 預覽使用範例編號。串接時由 JSP 帶入這筆委託的編號和商品明細。 -->
+        <section class="order" aria-labelledby="orderNumber">
+            <h2 id="orderNumber"><span class="visually-hidden">訂單編號</span><data value="1">#00001</data></h2>
+            <h3>商品</h3>
+
+            <div class="item">
+                <div class="product">
+                    <img src="img/nui-jacket.png" width="148" height="196" alt="黑色不對稱立領夾克">
+                    <div>
+                        <strong>不對稱立領夾克</strong>
+                        <p>黑色 / 羊毛 / 自訂尺寸</p>
+                    </div>
+                </div>
+
+                <dl class="amounts">
+                    <div>
+                        <dt>單價</dt>
+                        <dd>NT$2,400</dd>
+                    </div>
+                    <div>
+                        <dt>數量</dt>
+                        <dd>1</dd>
+                    </div>
+                    <div>
+                        <dt>總價</dt>
+                        <dd class="total">NT$2,400</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <a class="home" href="index.html">回首頁</a>
+    </main>
 </body>
-  <script src="js/complete.js"></script>
 </html>
