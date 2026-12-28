@@ -1,1 +1,96 @@
 /* 委託提交完成（complete.html）專用樣式　負責人：大山 */
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, dl, dd { margin: 0; }
+body {
+    background: #fff;
+    color: #141414;
+    font: 1rem/1.5 Arial, "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid #111; outline-offset: 5px; }
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* 頁首和置中的成功訊息 */
+header {
+    width: min(86%, 986px);
+    margin: 26px auto 0;
+    padding: 20px 0;
+    border-block: 1px solid #242424;
+}
+.logo { display: block; width: fit-content; font-size: 2.62rem; font-weight: 700; letter-spacing: -.05em; line-height: 1; }
+main { width: min(80%, 840px); margin: 0 auto; padding-bottom: 56px; }
+h1 {
+    width: min(100%, 494px);
+    margin: 58px auto 36px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #202020;
+    text-align: center;
+    font-size: 2.5rem;
+    letter-spacing: .045em;
+}
+h1 span { margin-left: .28em; letter-spacing: .06em; }
+
+/* 桌機版左邊放商品，右邊放單價、數量和總價 */
+h2 { color: #ae222c; font-size: 1.52rem; letter-spacing: .055em; }
+h3 { margin: 20px 0 15px; font-size: 1.25rem; }
+.item { display: grid; grid-template-columns: 52% 48%; align-items: center; }
+.product { display: flex; align-items: center; gap: 22px; }
+.product img { display: block; width: 148px; height: auto; border-radius: 5px; }
+.product strong { font-size: 1.2rem; }
+.product p { margin-top: 8px; color: #616161; font-size: .96rem; }
+.amounts {
+    display: grid;
+    grid-template-columns: 1fr .65fr 1fr;
+    align-items: baseline;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+dt { color: #5b5b5b; }
+dd { margin-top: 12px; font-size: 1.13rem; line-height: 1.4; white-space: nowrap; }
+.total { font-size: 1.35rem; font-weight: 700; }
+.home {
+    display: block;
+    width: min(100%, 234px);
+    margin: 52px auto 0;
+    padding: 13px 0;
+    text-align: center;
+    border: 1px solid #171717;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: .06em;
+}
+.home:hover, .home:focus-visible { color: #fff; background: #141414; }
+
+@media (max-width: 960px) {
+    header, main { width: 90%; }
+    .product { gap: 16px; }
+    .product img { width: 128px; }
+}
+
+/* 窄螢幕把三個金額與數量欄位移到商品下方 */
+@media (max-width: 760px) {
+    header, main { width: min(calc(100% - 40px), 520px); }
+    header { margin-top: 18px; padding: 14px 0; }
+    .logo { font-size: 1.94rem; }
+    h1 { margin: 40px auto 29px; width: 82%; padding-bottom: 22px; font-size: 1.88rem; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.125rem; margin: 15px 0 12px; }
+    .item { display: block; }
+    .product img { width: 31%; max-width: 128px; }
+    .product strong { font-size: 1.08rem; }
+    .product p { font-size: .92rem; }
+    .amounts { margin-top: 24px; border-top: 1px solid #ddd; padding-top: 20px; }
+    .amounts div:first-child { text-align: left; }
+    .amounts div:last-child { text-align: right; }
+    dt { font-size: .94rem; }
+    dd { margin-top: 7px; font-size: 1rem; }
+    .total { font-size: 1.1rem; }
+    .home { margin-top: 38px; font-size: 1rem; padding-block: 12px; }
+}
