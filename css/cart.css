@@ -1,1 +1,210 @@
 /* 委託內容確認（cart.html）專用樣式　負責人：大山 */
+/* AI 輔助說明：ChatGPT 依照手稿協助製作購物車欄位、展開區及手機版樣式。 */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, p, dl, dd, fieldset { margin: 0; }
+body {
+    background: white;
+    color: #141414;
+    font: 1rem/1.5 Arial, "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+a { color: inherit; text-decoration: none; }
+button, select, textarea, input { font: inherit; color: inherit; }
+button { background: transparent; border: none; padding: 0; }
+button, select, summary { cursor: pointer; }
+svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+img { display: block; height: auto; border-radius: 6px; }
+:focus-visible { outline: 2px solid #141414; outline-offset: 4px; }
+.sr-only { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
+
+/* 頁首與標題 */
+.topbar, main { width: min(86%, 1040px); margin-inline: auto; }
+.topbar, .title-row, .home, .remove, h1 { display: flex; align-items: center; }
+.topbar, .title-row { justify-content: space-between; }
+.topbar { border-block: 1px solid #222; margin-top: 26px; padding-block: 18px; }
+.logo { font-size: 2.625rem; font-weight: 700; letter-spacing: -.055em; line-height: 1; }
+.home, .remove { min-height: 44px; gap: 8px; }
+.home:hover, .remove:hover { text-decoration: underline; text-underline-offset: 5px; }
+.title-row { margin: 40px 0 24px; }
+h1 { font-size: 2rem; gap: 16px; align-items: baseline; letter-spacing: .035em; line-height: 1.4; }
+h1 span { color: #666; font-size: .8125rem; font-weight: 400; letter-spacing: .15em; text-transform: uppercase; }
+.remove { color: #5b5b5b; font-size: .9375rem; }
+.remove:hover { color: #912932; }
+.remove svg { width: 18px; }
+
+/* 四個欄位與標頭共用欄寬。整列 summary 都能展開和收合。 */
+.grid { display: grid; grid-template-columns: 17% 46% 12% 25%; align-items: center; }
+.head { padding: 15px 0; border-top: 1.5px solid #191919; border-bottom: 1px solid #cfcfcf; font-size: .9375rem; text-align: center; color: #535353; }
+details { border-bottom: 1px solid #202020; }
+summary { list-style: none; padding: 25px 0; }
+summary::-webkit-details-marker { display: none; }
+summary:focus-visible { outline-offset: -2px; }
+.cell { display: flex; align-items: center; justify-content: center; min-height: 100%; }
+.cell + .cell { border-left: 1px solid #e0e0e0; }
+.code { flex-direction: column; gap: 6px; }
+.code > span:first-child { display: flex; gap: 14px; align-items: center; }
+.code strong { font-size: 1.125rem; letter-spacing: .025em; }
+summary:hover .code strong { text-decoration: underline; text-underline-offset: 4px; }
+.chevron {
+    display: block;
+    border-right: 1.6px solid;
+    border-bottom: 1.6px solid;
+    width: 10px;
+    height: 10px;
+    transform: translateY(-3px) rotate(45deg);
+    transition: transform .16s ease;
+}
+details[open] .chevron { transform: translateY(2px) rotate(225deg); }
+.when-open, .when-closed { color: #626262; font-size: .875rem; padding-left: 23px; }
+details[open] .when-closed, details:not([open]) .when-open { display: none; }
+.product { gap: clamp(18px, 2.2vw, 30px); padding: 0 18px; }
+.product img { width: min(32%, 124px); }
+.caption { display: grid; gap: 5px; }
+.caption strong { font-size: 1.25rem; }
+.caption [lang] { font-family: Georgia, "Times New Roman", serif; font-style: italic; color: #585858; font-size: 1.125rem; }
+#description { color: #595959; font-size: .9375rem; margin-top: 7px; }
+.quantity { font-size: 1.125rem; }
+.price { flex-direction: column; gap: 5px; }
+.price strong { font-size: 1.75rem; letter-spacing: -.02em; margin-bottom: 6px; }
+.cost { display: flex; justify-content: space-between; width: min(82%, 148px); color: #5a5a5a; font-size: .875rem; }
+
+/* 客製化明細 */
+.custom { background: #f6f6f5; padding: 22px 32px 24px; margin-bottom: 21px; border-radius: 6px; }
+.custom h2 { font-size: 1.125rem; margin-bottom: 17px; }
+dl { display: grid; grid-template-columns: 23% 27% 50%; row-gap: 18px; }
+dl div { display: flex; align-items: baseline; gap: 22px; }
+dt { color: #616161; font-size: .9375rem; white-space: nowrap; }
+#measurements { display: flex; flex-wrap: wrap; gap: 4px 14px; color: #585858; font-size: .9375rem; margin-top: 4px; }
+#measurements > span { white-space: nowrap; }
+.request { grid-column: 1 / -1; border-top: 1px solid #d9d9d9; padding-top: 16px; }
+#notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* 底部操作 */
+.actions { display: flex; justify-content: center; align-items: center; gap: 18px; margin: 34px 0 0; }
+.primary, .secondary {
+    width: 224px;
+    min-height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: 1px solid #171717;
+    font-size: 1.0625rem;
+    letter-spacing: .055em;
+    font-weight: 500;
+}
+.primary { background: #171717; color: white; }
+.primary:hover { background: #363636; }
+.secondary { background: white; }
+.secondary:hover { background: #f6f6f6; }
+#feedback { text-align: center; margin: 16px 0 42px; color: #4d6251; font-size: .9375rem; }
+#feedback:empty { margin-top: 0; }
+#empty { text-align: center; padding: 55px 0 40px; border-top: 1px solid #222; }
+#empty svg { width: 54px; height: 54px; }
+#empty h2 { margin: 17px 0 10px; font-size: 1.45rem; }
+#empty p, dialog p { color: #5e5e5e; }
+
+/* 清除確認及獨立展示用的訂製表單 */
+body:has(dialog[open]) { overflow: hidden; }
+dialog { border: 0; border-radius: 12px; padding: 32px; color: inherit; width: min(92%, 520px); max-height: 90dvh; overflow-y: auto; }
+dialog::backdrop { background: rgb(0 0 0 / 38%); }
+dialog h2 { font-size: 1.45rem; }
+dialog p { margin-top: 10px; }
+dialog .actions { margin-top: 25px; }
+dialog button { flex: 1; }
+dialog .primary, dialog .secondary { min-height: 48px; font-size: 1rem; }
+.design-product { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-block: 1px solid #dedede; margin: 20px 0; }
+output { margin-left: auto; font-weight: bold; }
+fieldset { padding: 0; border: 0; }
+.options, .measure-fields { display: grid; gap: 12px; grid-template-columns: repeat(2,minmax(0,1fr)); margin-bottom: 20px; }
+.measure-fields { grid-template-columns: repeat(4,minmax(0,1fr)); }
+legend { padding: 0; margin-bottom: 8px; }
+label, legend { font-size: .9375rem; }
+label { display: grid; gap: 6px; }
+input, select, textarea { width: 100%; min-width: 0; background: #fff; font-size: 1rem; padding: 10px 12px; border: 1px solid #bdbdbd; border-radius: 5px; }
+textarea { resize: vertical; }
+select {
+    appearance: none;
+    padding-right: 32px;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23222222' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px;
+}
+
+@media (max-width: 1100px) {
+    .topbar, main { width: 92%; }
+    .custom { padding-inline: 24px; }
+    dl { grid-template-columns: 22% 25% 53%; }
+    dl div { gap: 15px; }
+    #measurements { max-width: 265px; gap: 4px 16px; }
+    .product { padding-inline: 12px; }
+    .caption strong { font-size: 1.125rem; }
+    .cost { width: min(84%, 144px); }
+}
+@media (max-width: 800px) {
+    .topbar { margin-top: 16px; padding-block: 11px; }
+    .logo { font-size: 2rem; }
+    .title-row { margin: 24px 0 15px; }
+    h1 { font-size: 1.625rem; }
+    .head { display: none; }
+    details { border-top: 1px solid #1b1b1b; }
+    summary.grid {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "code code" "product product" "quantity price";
+        padding: 0 0 20px;
+    }
+    .cell + .cell { border: none; }
+    .code {
+        grid-area: code;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid #dedede;
+    }
+    .code strong { font-size: 1.0625rem; }
+    .product { grid-area: product; justify-content: start; padding: 20px 0; gap: 20px; }
+    .product img { width: min(34%, 105px); }
+    .quantity, .price { border-top: 1px solid #dedede !important; padding-top: 15px; }
+    .quantity { grid-area: quantity; justify-content: flex-start; align-items: baseline; line-height: 32px; font-size: 1rem; }
+    .quantity::before { content: "數量"; color: #5a5a5a; font-size: .9375rem; margin-right: 12px; }
+    .price { grid-area: price; align-items: end; gap: 3px; }
+    .price strong { font-size: 1.375rem; line-height: 32px; margin-bottom: 2px; }
+    .price strong::before { content: "總價"; color: #5a5a5a; font-weight: 400; font-size: .9375rem; margin-right: 12px; }
+    .cost { width: 143px; }
+    .custom { padding: 18px; margin-bottom: 16px; }
+    .custom h2 { margin-bottom: 14px; }
+    dl { display: grid; grid-template-columns: 1fr; gap: 13px; }
+    dl div { display: grid; grid-template-columns: 66px minmax(0,1fr); gap: 14px; }
+    .request { padding-top: 13px; }
+    .actions { gap: 12px; margin-top: 23px; }
+    .primary, .secondary { min-height: 49px; width: min(50%, 214px); font-size: 1rem; }
+}
+@media (max-width: 520px) {
+    .topbar, main { width: 90%; }
+    h1 { gap: 10px; }
+    h1 span { font-size: .75rem; letter-spacing: .08em; }
+    #description { font-size: .875rem; }
+    .product { gap: 15px; }
+    .home, .remove { gap: 6px; font-size: .9375rem; }
+    .custom { padding: 16px; }
+    .custom h2 { font-size: 1.0625rem; }
+    #measurements { display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 4px 6px; line-height: 1.55; font-size: .875rem; }
+    #measurements > span { white-space: normal; }
+    dialog { padding: 22px 18px; }
+    .measure-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .design-product { gap: 9px; }
+    .design-product strong { font-size: .9375rem; }
+    input, textarea, select { padding-inline: 9px; }
+    select { padding-right: 26px; }
+}
+@media (max-width: 370px) {
+    h1 span { display: none; }
+    .product img { width: 29%; }
+    .product { gap: 12px; }
+    .caption strong { font-size: 1.0625rem; }
+    .custom { padding: 14px; }
+    .design-product img { display: none; }
+    .primary, .secondary { font-size: .9375rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .chevron { transition: none; }
+}
