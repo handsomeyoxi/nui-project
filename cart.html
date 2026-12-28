@@ -1,15 +1,156 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>委託內容確認｜NUI.</title>
-  <link rel="stylesheet" href="css/common.css">
-  <link rel="stylesheet" href="css/cart.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>購物車 | NUI</title>
+    <link rel="stylesheet" href="css/cart.css">
+    <script src="js/cart_preview.js" defer></script>
+    <script src="js/cart.js" defer></script>
 </head>
 <body>
-  <!-- 委託內容確認　負責人：大山 -->
+    <!-- AI 輔助說明：依組員的購物車手稿，由 ChatGPT 協助製作頁面結構及互動原型。 -->
+    <header class="topbar">
+        <a class="logo" href="index.html" aria-label="NUI 首頁">NUI</a>
+        <a class="home" href="index.html">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9"/></svg>
+            回首頁
+        </a>
+    </header>
 
+    <main>
+        <div class="title-row">
+            <h1>購物車 <span lang="en">Shopping cart</span></h1>
+            <button id="remove" class="remove" type="button" aria-haspopup="dialog">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 6h18M9 6V3h6v3M5 6l1 14q0 1 1 1h10q1 0 1-1l1-14M10 10v7m4-7v7"/>
+                </svg>
+                清除設計
+            </button>
+        </div>
+
+        <section id="has-item" aria-label="購物車中的設計">
+            <!-- 每次只保留一件設計。設計編號和完成頁的訂單編號各自取自不同資料。 -->
+            <div class="head grid" aria-hidden="true">
+                <span>設計編號</span><span>商品資訊</span><span>數量</span><span>總價</span>
+            </div>
+            <details id="item" open>
+                <summary class="grid">
+                    <span class="code cell">
+                        <span><i class="chevron" aria-hidden="true"></i><span class="sr-only">設計編號 </span><strong>#00001</strong></span>
+                        <span class="when-closed" aria-hidden="true">查看明細</span>
+                        <span class="when-open" aria-hidden="true">收合明細</span>
+                    </span>
+                    <span class="product cell">
+                        <img src="img/nui-jacket.png" alt="黑色不對稱立領夾克" width="124" height="165">
+                        <span class="caption">
+                            <strong>不對稱立領夾克</strong>
+                            <span lang="en">Custom Jacket</span>
+                            <span id="description">黑色 / 羊毛 / 自訂尺寸</span>
+                        </span>
+                    </span>
+                    <span class="quantity cell"><span class="sr-only">數量 </span>1 件</span>
+                    <span class="price cell">
+                        <strong><span class="sr-only">總價 </span><span id="total">NT$2,400</span></strong>
+                        <span class="cost"><span>基本價格</span><span>NT$1,800</span></span>
+                        <span class="cost"><span>布料加價</span><span id="extra">NT$600</span></span>
+                    </span>
+                </summary>
+                <div class="custom">
+                    <h2>客製化內容</h2>
+                    <dl>
+                        <div><dt>布料</dt><dd id="fabric-name">羊毛</dd></div>
+                        <div><dt>服裝類型</dt><dd>夾克</dd></div>
+                        <div class="sizes">
+                            <dt>尺寸</dt>
+                            <dd><span id="size-name">自訂尺寸</span>
+                                <span id="measurements">
+                                    <span>肩寬 <span id="shoulder">45</span> cm</span>
+                                    <span>胸圍 <span id="chest">96</span> cm</span>
+                                    <span>衣長 <span id="lengthCm">75</span> cm</span>
+                                    <span>袖長 <span id="sleeve">62</span> cm</span>
+                                </span>
+                            </dd>
+                        </div>
+                        <div class="request"><dt>其他需求</dt><dd id="notes">希望採用不對稱剪裁，袖口稍微加寬，整體呈現簡約風格。</dd></div>
+                    </dl>
+                </div>
+            </details>
+            <div class="actions">
+                <a class="secondary design-link" href="customize.html">繼續訂購</a>
+                <a class="primary" id="checkout-link" href="checkout.html">直接去結帳</a>
+            </div>
+        </section>
+
+        <section id="empty" aria-labelledby="empty-title" hidden>
+            <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M9 14h30l2 29H7Zm8 4v-7a7 7 0 0 1 14 0v7"/></svg>
+            <h2 id="empty-title" tabindex="-1">購物車目前是空的</h2>
+            <p id="empty-text">你可以重新選擇布料與尺寸，開始新的設計。</p>
+            <div class="actions">
+                <button class="secondary" id="undo" type="button">復原設計</button>
+                <a class="primary design-link" href="customize.html">開始訂購</a>
+            </div>
+        </section>
+        <p id="feedback" role="status"></p>
+        <noscript>請啟用 JavaScript 以使用清除設計及模擬結帳功能。</noscript>
+    </main>
+
+    <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+        <h2 id="confirm-title">清除這件設計？</h2>
+        <p id="confirm-text">將從購物車移除「不對稱立領夾克」，已提交的訂單不受影響。</p>
+        <form id="clear-form" action="clear.jsp" method="post">
+            <div class="actions">
+                <button type="button" class="secondary cancel" autofocus>取消</button>
+                <button type="submit" class="primary">確認清除</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- 獨立展示用。正式接上組員的 customize.html 後，按鈕會直接連到該頁。 -->
+    <dialog id="designer" aria-labelledby="design-title">
+        <form id="design-form" method="dialog" autocomplete="off">
+            <h2 id="design-title">調整訂製內容</h2>
+            <p>每次可訂製一件服裝。確認後會更新購物車中的設計。</p>
+            <div class="design-product">
+                <img src="img/nui-jacket.png" alt="" width="52" height="69">
+                <strong>不對稱立領夾克</strong>
+                <output id="estimate" for="fabric">NT$2,400</output>
+            </div>
+            <div class="options">
+                <label>布料
+                    <select id="fabric" name="fabric">
+                        <option value="wool">羊毛</option>
+                        <option value="linen">亞麻</option>
+                        <option value="denim">牛仔布</option>
+                        <option value="cotton">棉</option>
+                        <option value="silk">絲綢</option>
+                        <option value="polyester">聚酯纖維</option>
+                    </select>
+                </label>
+                <label>尺寸
+                    <select id="fit" name="fit">
+                        <option value="custom">自訂尺寸</option>
+                        <option>S</option><option>M</option><option>L</option><option>XL</option>
+                    </select>
+                </label>
+            </div>
+            <fieldset id="metrics">
+                <legend>成衣尺寸（cm）</legend>
+                <div class="measure-fields">
+                    <label>肩寬<input type="number" name="shoulder" required min="0.1" max="300" step="0.1" inputmode="decimal"></label>
+                    <label>胸圍<input type="number" name="chest" required min="0.1" max="300" step="0.1" inputmode="decimal"></label>
+                    <label>衣長<input type="number" name="lengthCm" required min="0.1" max="300" step="0.1" inputmode="decimal"></label>
+                    <label>袖長<input type="number" name="sleeve" required min="0.1" max="300" step="0.1" inputmode="decimal"></label>
+                </div>
+            </fieldset>
+            <label>其他需求
+                <textarea name="notes" rows="3" maxlength="300" placeholder="填寫剪裁、袖口或其他設計需求"></textarea>
+            </label>
+            <div class="actions">
+                <button type="button" class="secondary cancel">取消</button>
+                <button class="primary" id="save-design" type="submit">更新購物車</button>
+            </div>
+        </form>
+    </dialog>
 </body>
-  <script src="js/cart.js"></script>
 </html>
