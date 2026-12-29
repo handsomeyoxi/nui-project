@@ -1,6 +1,6 @@
 // 配送及付款方式（checkout.html）專用程式　負責人：大山
 // 課堂展示只在瀏覽器內執行。完成 JSP 串接、確認欄位後，才切換至正式流程。
-const previewOnly = true;
+
 const checkout = document.querySelector("#checkout");
 const methods = document.querySelectorAll('input[name="payment"]');
 const credit = document.querySelector("#credit");
@@ -63,45 +63,115 @@ function showNotice(title, message) {
     document.querySelector("#notice").showModal();
 }
 
+function showCheckout() {
+
+    const state = cartDemo.read();
+    const item = state.item;
+
+    if (!item) {
+        location.replace("cart.html");
+        return;
+    }
+
+    const info = cartDemo.info(item);
+
+    document.getElementById("product-image").src =
+        item.image || "img/nui-jacket.png";
+
+    document.getElementById("product-name").textContent =
+        item.clothing ?? "Jacket";
+
+    document.getElementById("product-subtitle").textContent =
+        "Custom " + info.clothing;
+
+    document.getElementById("product-description").textContent =
+        info.fabric + " / " + info.size;
+
+    document.getElementById("unit-price").textContent =
+        info.total;
+
+    document.getElementById("subtotal").textContent =
+        info.total;
+
+    document.getElementById("total").textContent =
+        info.total;
+}
+
 if (previewOnly) {
-    document.querySelectorAll(".logo, .home").forEach(function (link) {
-        link.href = "https://yasuiiiii64-debug.github.io/NUI/index.html";
+
+    document.querySelectorAll(".logo, .home").forEach(link => {
+        link.href = "index.html";
     });
-    document.querySelector("#back").addEventListener("click", function (event) {
-        event.preventDefault();
-        showNotice("委託內容確認", "不對稱立領夾克，黑色羊毛，自訂尺寸，共 1 件，NT$2,400。此為單頁預覽，整合後會返回購物車。");
-    });
+
+    document.getElementById("back").href = "cart.html";
+
+    showCheckout();
+
 } else {
-    document.querySelector("#orderHint").textContent = "送出後將由設計師確認委託內容。";
+
+    document.getElementById("orderHint").textContent =
+        "送出後將由設計師確認委託內容。";
 }
 
 checkout.addEventListener("submit", function (event) {
+
+    if (previewOnly) {
+        event.preventDefault();
+    }
+
     checkContact();
+
     if (!checkout.reportValidity()) {
         event.preventDefault();
         return;
     }
 
     clearCard();
+
     if (previewOnly) {
-        event.preventDefault();
-        const payment = checkout.elements.payment.value;
-        showNotice("模擬下單完成", "已選擇" + payment + "，總金額 NT$2,400。本次未送出個人資料、建立訂單或扣款。");
-        checkout.reset();
-        changePayment();
+
+        const state = cartDemo.read();
+
+        if (!state.item) {
+            location.replace("cart.html");
+            return;
+        }
+
+        state.receipt = {
+            item: state.item,
+            payment: checkout.elements.payment.value,
+            orderNumber: Date.now()
+        };
+
+        state.item = null;
+
+        if (!cartDemo.save(state)) {
+            showNotice("儲存失敗", "請確認瀏覽器允許暫存資料");
+            return;
+        }
+
+        location.href = "complete.html";
+
     } else {
         submitButton.disabled = true;
     }
 });
 
-// 從其他網頁返回時，依瀏覽器還原的單選狀態更新畫面。
 window.addEventListener("pageshow", function () {
+
     clearCard();
     changePayment();
     checkContact();
+
+    if (previewOnly) {
+        showCheckout();
+    }
+
     submitButton.disabled = false;
 });
+
 window.addEventListener("pagehide", clearCard);
+
 changePayment();
 checkContact();
 submitButton.disabled = false;
