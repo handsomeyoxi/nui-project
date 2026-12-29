@@ -28,7 +28,7 @@ function showCart() {
 
     if (!item) {
         document.querySelector("#empty-text").textContent = removedItem
-            ? "已移除不對稱立領夾克。你可以復原這件設計。"
+            ? `已移除${removedItem.clothing ?? "不對稱立領夾克"}。你可以復原這件設計。`
             : "你可以重新選擇布料與尺寸，開始新的設計。";
         return;
     }
@@ -39,6 +39,10 @@ function showCart() {
     document.querySelector("#product-name").textContent = item.clothing ?? "不對稱立領夾克";
     document.querySelector("#product-subtitle").textContent = "Custom " + info.clothing;
     document.querySelector("#clothing-name").textContent = item.clothing ?? "夾克";
+    document.querySelector("#confirm-text").textContent =
+    "將從購物車移除「" +
+    (item.clothing ?? "不對稱立領夾克") +
+    "」，已提交的訂單不受影響。";
     document.querySelector("#description").textContent = info.description;
     document.querySelector("#base").textContent = info.base;
     document.querySelector("#total").textContent = info.total;
