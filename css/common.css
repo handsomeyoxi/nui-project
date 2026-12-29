@@ -47,7 +47,7 @@ nav a {
 
 .arrow {
     display: inline-block;
-    transition: transfrom 0.7s ease-in-out;
+    transition: transform 0.7s ease-in-out;
 }
 
 nav-item :hover .arrow {
