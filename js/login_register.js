@@ -1,7 +1,7 @@
 // AI 輔助說明：ChatGPT 依組員的版面與欄位規格編寫分頁外框、選單及前端驗證。
 // 合併其他網頁、接上乙班的 JSP 時，可分別關閉這兩個預覽選項。
 const previewOnly = true;
-const standalone = false;
+const standalone = true;
 
 // 一、用目前分頁的位置畫出連續的圓角外框。
 const member = document.querySelector(".member");
@@ -200,13 +200,13 @@ const topics = {
     facebook: ["Facebook", "NUI 的 Facebook 連結尚未提供，可先透過主站的客戶支援聯繫。"]
 };
 const info = document.getElementById("information");
-const homepage = "https://yasuiiiii64-debug.github.io/NUI/index.html";
+const homepage = "index.html";
 // 獨立預覽的 index.html 是登入頁，需直接連至組員的首頁。
 document.querySelectorAll(".home-link, .back-link").forEach(function (link) {
     link.href = standalone ? homepage : "index.html";
 });
 document.querySelectorAll("[data-section]").forEach(function (link) {
-    if (!standalone && link.tagName === "A") return;
+    if (link.classList.contains("wordmark")) return;
     link.addEventListener("click", function (event) {
         event.preventDefault();
         const [title, text] = topics[link.dataset.section];
