@@ -48,8 +48,19 @@ function showCart() {
     document.querySelector("#notes").textContent = item.notes || "無";
     const measurements = document.querySelector("#measurements");
     measurements.hidden = item.fit !== "custom";
-    for (const key of ["shoulder", "chest", "lengthCm", "sleeve"]) {
-        document.getElementById(key).textContent = item[key];
+    const values = item.measurements ?? {
+        "肩寬": item.shoulder,
+        "胸圍": item.chest,
+        "衣長": item.lengthCm,
+        "袖長": item.sleeve
+    };
+    
+    measurements.replaceChildren();
+    
+    for (const [name, value] of Object.entries(values)) {
+        const span = document.createElement("span");
+        span.textContent = `${name} ${value} cm`;
+        measurements.appendChild(span);
     }
 }
 
