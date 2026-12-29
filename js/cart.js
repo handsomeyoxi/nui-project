@@ -35,6 +35,7 @@ function showCart() {
 
     const info = cartDemo.info(item);
     document.querySelector("#description").textContent = info.description;
+    document.querySelector("#base").textContent = info.base;
     document.querySelector("#total").textContent = info.total;
     document.querySelector("#extra").textContent = info.extra;
     document.querySelector("#fabric-name").textContent = info.fabric;
