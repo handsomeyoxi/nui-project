@@ -34,6 +34,8 @@ function showCart() {
     }
 
     const info = cartDemo.info(item);
+    document.querySelector("#product-image").src =
+    item.image || "img/nui-jacket.png";
     document.querySelector("#description").textContent = info.description;
     document.querySelector("#base").textContent = info.base;
     document.querySelector("#total").textContent = info.total;
