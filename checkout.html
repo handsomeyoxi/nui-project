@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>配送與付款方式 | NUI</title>
     <link rel="stylesheet" href="css/checkout.css">
+    <script src="js/cart_preview.js" defer></script>
     <script src="js/checkout.js" defer></script>
 </head>
 <body>
@@ -116,15 +117,28 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><img src="img/nui-jacket.png" width="104" height="138" alt="黑色立領夾克"></td>
-                            <td class="product"><strong>不對稱立領夾克</strong><span lang="en">Custom Jacket</span>黑色 / 羊毛 / 自訂尺寸</td>
-                            <td>NT$2,400</td>
+                            <td>
+                                <img id="product-image" src="img/nui-jacket.png"
+                                    width="104" height="138" alt="商品圖片">
+                            </td>
+                    
+                            <td class="product">
+                                <strong id="product-name"></strong>
+                                <span id="product-subtitle" lang="en"></span>
+                                <span id="product-description"></span>
+                            </td>
+                    
+                            <td id="unit-price"></td>
                             <td>1</td>
-                            <td><strong>NT$2,400</strong></td>
+                            <td><strong id="subtotal"></strong></td>
                         </tr>
                     </tbody>
-                </table>
-                <div class="total"><span>總金額</span><strong>NT$2,400</strong></div>
+                    </table>
+                    
+                    <div class="total">
+                        <span>總金額</span>
+                        <strong id="total"></strong>
+                    </div>
             </section>
 
             <div class="submit-area">
