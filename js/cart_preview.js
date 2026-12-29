@@ -41,18 +41,29 @@ const cartDemo = {
     },
     info(item) {
         const material = this.fabrics[item.fabric] || this.fabrics.wool;
-        const size = item.fit === "custom" ? "自訂尺寸" : "標準 " + item.fit;
+
+        const size = item.fit === "custom"
+            ? "自訂尺寸"
+            : "標準 " + item.fit;
+
+        const basePrice = item.basePrice ?? 1800;
+        const extraPrice = item.fabricPrice ?? material.extra;
+
         return {
+            clothing: item.clothing ?? "Jacket",
             fabric: material.name,
             size: size,
-            description: "黑色 / " + material.name + " / " + size,
-            extra: this.amount(material.extra),
-            total: this.amount(1800 + material.extra)
+            description: (item.clothing ?? "Jacket")
+                + " / " + material.name
+                + " / " + size,
+            base: this.amount(basePrice),
+            extra: this.amount(extraPrice),
+            total: this.amount(basePrice + extraPrice)
         };
     }
 };
 
 if (previewOnly) {
-    const homepage = "https://yasuiiiii64-debug.github.io/NUI/index.html";
+    const homepage = "index.html";
     document.querySelectorAll(".logo, .home").forEach(link => link.href = homepage);
 }
