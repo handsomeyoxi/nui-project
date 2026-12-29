@@ -487,8 +487,39 @@ document.getElementById("confirm-design")
 
         };
 
-        console.log(design);
-
-        alert("客製化資料確認完成");
+        const measurements = {};
+        
+        if (mode === "custom") {
+            for (const input of measurementContainer.querySelectorAll("input")) {
+                measurements[input.name] = Number(input.value);
+            }
+        }
+        
+        const item = {
+            ...design,
+            fabric: design.fabric.toLowerCase(),
+            fit: mode === "custom" ? "custom" : sizeDetail,
+            notes: design.description,
+            measurements,
+            shoulder: measurements["肩寬"] ?? "—",
+            chest: measurements["胸圍"] ?? "—",
+            lengthCm: measurements["衣長"] ?? "—",
+            sleeve: measurements["袖長"] ?? "—"
+        };
+        
+        try {
+            sessionStorage.setItem(
+                "nui.cart.demo.v1",
+                JSON.stringify({
+                    item: item,
+                    receipt: null
+                })
+            );
+        } catch {
+            alert("無法暫存設計 請確認瀏覽器允許儲存或改用較小的圖片");
+            return;
+        }
+        
+        location.href = "cart.html";
 
     });
