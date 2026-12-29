@@ -43,7 +43,6 @@ function showCart() {
     "將從購物車移除「" +
     (item.clothing ?? "不對稱立領夾克") +
     "」，已提交的訂單不受影響。";
-    document.querySelector("#description").textContent = info.description;
     document.querySelector("#base").textContent = info.base;
     document.querySelector("#total").textContent = info.total;
     document.querySelector("#extra").textContent = info.extra;
