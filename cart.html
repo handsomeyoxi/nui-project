@@ -104,52 +104,5 @@
             </div>
         </form>
     </dialog>
-
-    <!-- 獨立展示用。正式接上組員的 customize.html 後，按鈕會直接連到該頁。 -->
-    <dialog id="designer" aria-labelledby="design-title">
-        <form id="design-form" method="dialog" autocomplete="off">
-            <h2 id="design-title">調整訂製內容</h2>
-            <p>每次可訂製一件服裝。確認後會更新購物車中的設計。</p>
-            <div class="design-product">
-                <img src="img/nui-jacket.png" alt="" width="52" height="69">
-                <strong>不對稱立領夾克</strong>
-                <output id="estimate" for="fabric">NT$2,400</output>
-            </div>
-            <div class="options">
-                <label>布料
-                    <select id="fabric" name="fabric">
-                        <option value="wool">羊毛</option>
-                        <option value="linen">亞麻</option>
-                        <option value="denim">牛仔布</option>
-                        <option value="cotton">棉</option>
-                        <option value="silk">絲綢</option>
-                        <option value="polyester">聚酯纖維</option>
-                    </select>
-                </label>
-                <label>尺寸
-                    <select id="fit" name="fit">
-                        <option value="custom">自訂尺寸</option>
-                        <option>S</option><option>M</option><option>L</option><option>XL</option>
-                    </select>
-                </label>
-            </div>
-            <fieldset id="metrics">
-                <legend>成衣尺寸（cm）</legend>
-                <div class="measure-fields">
-                    <label>肩寬<input type="number" name="shoulder" required min="0.1" max="300" step="0.1" inputmode="decimal"></label>
-                    <label>胸圍<input type="number" name="chest" required min="0.1" max="300" step="0.1" inputmode="decimal"></label>
-                    <label>衣長<input type="number" name="lengthCm" required min="0.1" max="300" step="0.1" inputmode="decimal"></label>
-                    <label>袖長<input type="number" name="sleeve" required min="0.1" max="300" step="0.1" inputmode="decimal"></label>
-                </div>
-            </fieldset>
-            <label>其他需求
-                <textarea name="notes" rows="3" maxlength="300" placeholder="填寫剪裁、袖口或其他設計需求"></textarea>
-            </label>
-            <div class="actions">
-                <button type="button" class="secondary cancel">取消</button>
-                <button class="primary" id="save-design" type="submit">更新購物車</button>
-            </div>
-        </form>
-    </dialog>
 </body>
 </html>
