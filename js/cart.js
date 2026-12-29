@@ -3,13 +3,13 @@
 // 點擊整列展開及收合由 HTML 的 details / summary 處理。
 const removeButton = document.querySelector("#remove");
 const clearDialog = document.querySelector("#confirm");
-const designDialog = document.querySelector("#designer");
-const designForm = document.querySelector("#design-form");
+
+
 const itemRow = document.querySelector("#item");
 const feedback = document.querySelector("#feedback");
 const undoButton = document.querySelector("#undo");
-const metrics = document.querySelector("#metrics");
-const fields = designForm.elements;
+
+
 let removedItem = null;
 
 removeButton.addEventListener("click", () => clearDialog.showModal());
@@ -76,56 +76,7 @@ function updateItem(item, message) {
     feedback.textContent = saved ? message : "瀏覽器無法暫存設計，跨頁預覽請開啟網站儲存功能。";
 }
 
-// 由於展示版沒有載入組員的客製化頁面，先以小視窗調整同一件夾克。
-function updateOptions() {
-    const custom = fields.fit.value === "custom";
-    metrics.hidden = !custom;
-    metrics.disabled = !custom;
-    document.querySelector("#estimate").textContent = cartDemo.info({
-        fabric: fields.fabric.value, fit: fields.fit.value
-    }).total;
-}
-
-function editDesign(event) {
-    if (event) event.preventDefault();
-    const current = cartDemo.read().item;
-    const item = current || cartDemo.sample;
-    for (const key of Object.keys(cartDemo.sample)) {
-        fields.namedItem(key).value = item[key];
-    }
-    document.querySelector("#design-title").textContent = current ? "調整訂製內容" : "開始訂製夾克";
-    document.querySelector("#save-design").textContent = current ? "更新購物車" : "加入購物車";
-    updateOptions();
-    designDialog.showModal();
-}
-
 if (previewOnly) {
-    document.querySelectorAll(".design-link").forEach(link => {
-        link.href = "cart.html#design";
-        link.addEventListener("click", editDesign);
-        link.setAttribute("aria-haspopup", "dialog");
-    });
-    fields.fabric.addEventListener("change", updateOptions);
-    fields.fit.addEventListener("change", updateOptions);
-
-    designForm.addEventListener("submit", event => {
-        event.preventDefault();
-        const item = {
-            fabric: fields.fabric.value,
-            fit: fields.fit.value,
-            shoulder: Number(fields.shoulder.value),
-            chest: Number(fields.chest.value),
-            lengthCm: Number(fields.lengthCm.value),
-            sleeve: Number(fields.sleeve.value),
-            notes: fields.notes.value.trim()
-        };
-        removedItem = null;
-        designDialog.close();
-        itemRow.open = true;
-        updateItem(item, "已更新購物車中的設計。");
-        itemRow.querySelector("summary").focus();
-    });
-
     document.querySelector("#clear-form").addEventListener("submit", event => {
         event.preventDefault();
         removedItem = cartDemo.read().item;
@@ -146,5 +97,4 @@ if (previewOnly) {
         showCart();
     });
     showCart();
-    if (location.hash === "#design") editDesign();
 }
