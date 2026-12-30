@@ -865,5 +865,126 @@ nav-item :hover .arrow {
 
 }
 
+.hamburger {
+    display: none;
+}
+
 @media screen and (max-width: 768px) {
+
+    header:has(.hamburger) {
+        height: 60px;
+        padding: 0 20px;
+    }
+
+    header:has(.hamburger) .brand_name {
+        font-size: 24px;
+    }
+
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        margin-left: 12px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        order: 3;
+    }
+
+    .hamburger span {
+        width: 24px;
+        height: 2px;
+        background-color: black;
+        border-radius: 2px;
+        transition: transform 0.3s ease,
+                    opacity 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .hamburger ~ nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        max-height: calc(100dvh - 60px);
+        overflow-y: auto;
+        background-color: white;
+        flex-direction: column;
+        align-items: stretch;
+        margin: 0;
+        padding: 15px 25px 30px;
+        gap: 0;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .hamburger ~ nav.active {
+        display: flex;
+    }
+
+    .hamburger ~ nav > a,
+    .hamburger ~ nav .nav-item > a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+        font-size: 16px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .hamburger ~ nav .mega-menu {
+        display: none;
+        position: static;
+        width: 100%;
+        padding: 15px;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background-color: #f7f7f7;
+    }
+
+    .hamburger ~ nav .nav-item.active .mega-menu {
+        display: block;
+    }
+
+    .hamburger ~ nav .mega-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .hamburger ~ nav .nav-item .arrow {
+        transform: rotate(0deg);
+    }
+
+    .hamburger ~ nav .nav-item.active .arrow {
+        transform: rotate(180deg);
+    }
+
+    .hamburger ~ .nav_action {
+        margin-left: auto;
+        gap: 5px;
+        order: 2;
+    }
+
+    .hamburger ~ .nav_action a {
+        font-size: 13px;
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
 }
