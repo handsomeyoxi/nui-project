@@ -27,10 +27,10 @@
   font-size: 0.78rem; border: 1px solid var(--gray-300); color: var(--gray-700);
   white-space: nowrap;
 }
-.status-badge.s1 { border-color: #b9c7d8; color: #3b5675; }
-.status-badge.s2 { border-color: #e2c98f; color: #8a6414; }
-.status-badge.s3 { border-color: #a9cbb8; color: var(--green); }
-.status-badge.s4 { background: var(--black); border-color: var(--black); color: var(--white); }
+.status-badge.s2 { border-color: #b9c7d8; color: #3b5675; }
+.status-badge.s3 { border-color: #e2c98f; color: #8a6414; }
+.status-badge.s4 { border-color: #a9cbb8; color: var(--green); }
+.status-badge.s5 { background: var(--black); border-color: var(--black); color: var(--white); }
 
 /* ---------- 詳情 ---------- */
 .back-link {

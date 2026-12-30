@@ -1,7 +1,7 @@
 // 管理者委託及訂單管理（orders.html）　負責人：陳
 // 資料來源：mock-data.js 的 ORDERS、FABRICS、ORDER_STATUS（之後由乙班改為後端資料）
 
-let currentFilter = "all";   // 目前的狀態篩選："all" 或 0～4
+let currentFilter = "all";   // 目前的狀態篩選："all" 或狀態代碼 1～5
 let currentOrder = null;     // 目前打開的訂單
 
 // 依代號找布料
@@ -16,7 +16,7 @@ function getTotal(order) {
 
 // 狀態標籤 HTML
 function statusBadge(status) {
-  return '<span class="status-badge s' + status + '">' + ORDER_STATUS[status] + "</span>";
+  return '<span class="status-badge s' + status + '">' + statusName(status) + "</span>";
 }
 
 // ---------- 列表 ----------
@@ -26,7 +26,7 @@ function renderFilters() {
   const box = document.getElementById("statusFilter");
   let html = '<button class="tab-btn active" data-filter="all">全部</button>';
   ORDER_STATUS.forEach(function (name, i) {
-    html += '<button class="tab-btn" data-filter="' + i + '">' + name + "</button>";
+    html += '<button class="tab-btn" data-filter="' + (i + 1) + '">' + name + "</button>";
   });
   box.innerHTML = html;
 
@@ -162,17 +162,17 @@ function renderStatus() {
 
   document.getElementById("statusSteps").innerHTML = ORDER_STATUS.map(function (name, i) {
     let cls = "";
-    if (i < s) cls = "done";
-    if (i === s) cls = "current";
+    if (i + 1 < s) cls = "done";
+    if (i + 1 === s) cls = "current";
     return '<li class="' + cls + '">' + name + "</li>";
   }).join("");
 
   const badge = document.getElementById("detailBadge");
   badge.className = "status-badge s" + s;
-  badge.textContent = ORDER_STATUS[s];
+  badge.textContent = statusName(s);
 
   document.getElementById("statusSelect").innerHTML = ORDER_STATUS.map(function (name, i) {
-    return '<option value="' + i + '"' + (i === s ? " selected" : "") + ">" + name + "</option>";
+    return '<option value="' + (i + 1) + '"' + (i + 1 === s ? " selected" : "") + ">" + name + "</option>";
   }).join("");
 }
 
@@ -185,7 +185,7 @@ function saveStatus() {
   }
   // 不允許往回改到更早的階段，避免誤操作
   if (newStatus < currentOrder.status) {
-    const ok = confirm("要把狀態改回「" + ORDER_STATUS[newStatus] + "」嗎？");
+    const ok = confirm("要把狀態改回「" + statusName(newStatus) + "」嗎？");
     if (!ok) {
       renderStatus();
       return;
@@ -194,7 +194,7 @@ function saveStatus() {
 
   currentOrder.status = newStatus;   // 乙班：這裡改為送出到後端更新
   renderStatus();
-  showToast("訂單 #" + currentOrder.id + " 已更新為「" + ORDER_STATUS[newStatus] + "」");
+  showToast("訂單 #" + currentOrder.id + " 已更新為「" + statusName(newStatus) + "」");
 }
 
 // ---------- 初始化 ----------

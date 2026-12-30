@@ -1,12 +1,12 @@
 // 客戶支援中心（support.html）　負責人：陳
 
-// 服裝基本價格（示意，待組內與後端確認）
+// 服裝基本價格（與 customize.html 一致）
 const BASE_PRICES = [
-  { type: "T-Shirt", price: 600 },
+  { type: "T-Shirt", price: 500 },
   { type: "Shirt", price: 800 },
-  { type: "Pants", price: 1200 },
+  { type: "Pants", price: 1000 },
   { type: "Jacket", price: 1800 },
-  { type: "Coat", price: 2600 },
+  { type: "Coat", price: 2500 },
   { type: "Set-up", price: 3000 }
 ];
 
