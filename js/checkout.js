@@ -76,7 +76,7 @@ function showCheckout() {
     const info = cartDemo.info(item);
 
     document.getElementById("product-image").src =
-        item.image || "img/nui-jacket.png";
+        item.image || "images/nui-jacket.png";
 
     document.getElementById("product-name").textContent =
         item.clothing ?? "Jacket";

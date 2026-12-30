@@ -35,7 +35,7 @@ function showCart() {
 
     const info = cartDemo.info(item);
     document.querySelector("#product-image").src =
-    item.image || "img/nui-jacket.png";
+    item.image || "images/nui-jacket.png";
     document.querySelector("#product-name").textContent = item.clothing ?? "不對稱立領夾克";
     document.querySelector("#product-subtitle").textContent = "Custom " + info.clothing;
     document.querySelector("#clothing-name").textContent = item.clothing ?? "夾克";

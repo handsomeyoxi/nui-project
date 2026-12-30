@@ -15,7 +15,7 @@ const orders = [
     {
         id: 1, product: "不對稱立領夾克", fabric: "羊毛", style: "極簡風格",
         size: "自訂尺寸", date: "2026/12/28", unitPrice: 2400, quantity: 1, status: 1,
-        photo: "img/nui-jacket.png", photoAlt: "黑色不對稱立領夾克"
+        photo: "images/nui-jacket.png", photoAlt: "黑色不對稱立領夾克"
     },
     {
         id: 2, product: "長袖亞麻襯衫", fabric: "亞麻", style: "休閒風格",
