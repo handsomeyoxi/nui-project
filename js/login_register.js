@@ -1,7 +1,7 @@
 // AI 輔助說明：ChatGPT 依組員的版面與欄位規格編寫分頁外框、選單及前端驗證。
 // 合併其他網頁、接上乙班的 JSP 時，可分別關閉這兩個預覽選項。
 const previewOnly = true;
-const standalone = true;
+const standalone = false;
 
 // 一、用目前分頁的位置畫出連續的圓角外框。
 const member = document.querySelector(".member");

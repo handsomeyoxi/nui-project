@@ -1,7 +1,7 @@
 // 會員中心及訂單查詢（account.html）專用程式　負責人：大山
 // AI 輔助說明：ChatGPT 協助製作下列示範資料、訂單展開、分頁外框及評論互動。
 // 本頁僅做前端預覽。合併到主站後，首頁連結可改回同層的 index.html。
-const standalone = true;
+const standalone = false;
 if (standalone) {
     const home = "https://yasuiiiii64-debug.github.io/NUI/index.html";
     document.querySelector(".logo").href = home;
