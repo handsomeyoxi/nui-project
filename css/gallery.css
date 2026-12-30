@@ -33,6 +33,13 @@
 .case-info { padding: 10px 2px; }
 .case-info h3 { font-size: 1rem; }
 .case-info p { font-size: 0.82rem; color: var(--gray-500); }
+.case-card { display: block; transition: transform 0.2s; }
+.case-card:hover { transform: translateY(-3px); }
+.case-card .fabric-photo img { border-radius: var(--radius); }
+.case-card .featured-tag { position: absolute; z-index: 1; }
+.case-rating { color: var(--ink) !important; margin-top: 2px; }
+.stars { color: #c8962d; letter-spacing: 1px; }
+.case-price { color: var(--ink) !important; font-weight: 600; }
 .empty-msg { text-align: center; color: var(--gray-500); padding: 40px 0; }
 
 .gallery-cta { text-align: center; background: var(--gray-100); border-radius: var(--radius); padding: 48px 24px; margin-top: 24px; }

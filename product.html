@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品介紹｜NUI</title>
+  <link rel="stylesheet" href="css/common.css?v=3">
+  <link rel="stylesheet" href="css/chen-shared.css">
+  <link rel="stylesheet" href="css/product.css">
+  <script src="js/header.js" defer></script>
+</head>
+<body>
+  <!-- 商品頁：照片、基本資訊與說明、商品評論與評分　負責人：陳 -->
+  <!-- AI 輔助說明：版面結構與評論功能的程式由 Claude 協助撰寫，經組員測試與調整 -->
+  <!-- 網址 product.html?id=商品編號，例如 product.html?id=104；每個商品有自己的評論與評分 -->
+
+  <header>
+        <a class="brand_name" href="index.html">NUI</a>
+        <button class="hamburger" type="button"
+                aria-label="開啟選單"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <nav>
+            <div class="nav-item">
+                <a href="index.html#services">
+                    客製化服務 <span class="arrow">⌃</span>
+                </a>
+
+                <div class="mega-menu">
+                    <h3>客製化服務</h3>
+                    <a href="customize.html">單件服裝客製化</a>
+                    <a href="customize.html">套裝客製化</a>
+                    <a href="consultation.html">設計諮詢</a>
+                </div>
+            </div> 
+            <div class="nav-item">
+                <a href="materials.html">布料 <span class="arrow">⌃</span></a>
+            
+                <div class="mega-menu">
+                    <h3>布料</h3>
+
+                    <div class="mega-content">
+                        <div class="category">
+                            <h4>天然纖維</h4>
+                            <a href="materials.html#cotton">棉</a>
+                            <a href="materials.html#linen">亞麻</a>
+                            <a href="materials.html#wool">羊毛</a>
+                            <a href="materials.html#silk">絲綢</a>
+                        </div>
+
+                        <div class="category">
+                            <h4>合成纖維</h4>
+                            <a href="materials.html#polyester">聚酯纖維</a>
+                            <a href="materials.html">尼龍</a>
+                            <a href="materials.html">彈性纖維</a>
+                        </div>
+
+                        <div class="category">
+                            <h4>其他材質</h4>
+                            <a href="materials.html">絲絨</a>
+                            <a href="materials.html#denim">牛仔布</a>
+                            <a href="materials.html">皮革</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="gallery.html">
+                    製作案例 <span class="arrow">⌃</span>
+                </a>
+
+                <div class="mega-menu">
+                    <h3>製作案例</h3>
+
+                    <div class="mega-content">
+                        <div class="category">
+                            <h4>服裝風格</h4>
+                            <a href="gallery.html?style=casual">休閒風格</a>
+                            <a href="gallery.html?style=formal">正式服裝</a>
+                            <a href="gallery.html?style=avant">前衛時尚</a>
+                            <a href="gallery.html?style=street">街頭風格</a>
+                            <a href="gallery.html?style=minimal">極簡風格</a>
+                            <a href="gallery.html?style=japanese">和風設計</a>
+                        </div>
+
+                        <div class="category">
+                            <h4>作品類型</h4>
+                            <a href="gallery.html">上衣</a>
+                            <a href="gallery.html">褲子</a>
+                            <a href="gallery.html">外套</a>
+                            <a href="gallery.html">套裝作品</a>
+                            <a href="gallery.html">整體穿搭</a>
+                        </div>
+
+                        <div class="category">
+                            <h4>作品展示</h4>
+                            <a href="gallery.html">全部作品</a>
+                            <a href="gallery.html">精選作品</a>
+                            <a href="gallery.html">最新作品</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="nav-item">
+            <a href="support.html">
+                客戶支援 <span class="arrow">⌃</span>
+            </a>
+
+            <div class="mega-menu">
+                <h3>客戶支援</h3>
+
+                <div class="mega-content">
+                    <div class="category">
+                        <h4>聯絡我們</h4>
+
+                        <a href="support.html#contact">
+                            線上客服
+                            <small>即時諮詢與問題解答</small>
+                        </a>
+
+                        <a href="support.html#contact">
+                            電子郵件
+                            <small>詳細需求與商務諮詢</small>
+                        </a>
+
+                        <a href="support.html#contact">LINE</a>
+                        <a href="support.html#contact">WhatsApp</a>
+                    </div>
+
+                    <div class="category">
+                        <h4>客製化指南</h4>
+                        <a href="support.html#process">訂購流程</a>
+                        <a href="support.html#size">尺寸測量指南</a>
+                        <a href="support.html#fabric">布料選擇指南</a>
+                        <a href="support.html#upload">設計圖片上傳指南</a>
+                        <a href="support.html#price">報價說明</a>
+                    </div>
+
+                    <div class="category">
+                        <h4>支援中心</h4>
+                        <a href="support.html#faq">常見問題</a>
+                        <a href="account.html">訂單查詢</a>
+                        <a href="support.html#shipping">付款方式</a>
+                        <a href="support.html#shipping">配送資訊</a>
+                        <a href="support.html#return">退換貨政策</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <a href="about.html">關於我們</a>
+
+        </nav>
+        <div class="nav_action">
+            <a href="login.html?v=2">登入</a>
+            <a href="register.html">註冊</a>            
+        </div>
+    </header>
+
+  <main class="container">
+    <p class="breadcrumb" id="breadcrumb"></p>
+
+    <!-- 商品資訊 -->
+    <section class="product" id="product">
+      <div class="product-photo" id="productPhoto"></div>
+
+      <div class="product-info">
+        <p class="eyebrow" id="productStyle"></p>
+        <h1 id="productTitle"></h1>
+        <a href="#reviews" class="rating-link" id="ratingLink"></a>
+        <p class="product-price" id="productPrice"></p>
+        <p class="product-desc" id="productDesc"></p>
+
+        <dl class="spec" id="productSpec"></dl>
+
+        <div class="product-actions">
+          <a href="customize.html" class="btn" id="customizeBtn">用這個設計開始客製化</a>
+          <a href="materials.html" class="btn btn-outline" id="fabricBtn">查看布料介紹</a>
+        </div>
+        <p class="demo-note">圖片為設計示例，實際成品依你的設計圖、布料與尺寸製作。</p>
+      </div>
+    </section>
+
+    <!-- 商品評論與評分 -->
+    <section class="reviews" id="reviews">
+      <h2 class="section-title">商品評論</h2>
+
+      <div class="review-layout">
+        <div class="review-summary">
+          <p class="avg-score" id="avgScore"></p>
+          <p class="avg-stars stars" id="avgStars"></p>
+          <p class="review-count" id="reviewCount"></p>
+          <div class="score-bars" id="scoreBars"></div>
+        </div>
+
+        <div>
+          <div class="review-sort">
+            <label for="sortSelect">排序</label>
+            <select id="sortSelect">
+              <option value="new">最新</option>
+              <option value="high">評分高到低</option>
+              <option value="low">評分低到高</option>
+            </select>
+          </div>
+          <ul class="review-list" id="reviewList"></ul>
+          <p class="empty-msg" id="noReview" hidden>這件商品還沒有評論，成為第一個留下心得的人吧！</p>
+        </div>
+      </div>
+
+      <!-- 新增評論（前端預覽；乙班：送出到後端並確認會員已完成此商品的委託） -->
+      <form class="review-form" id="reviewForm" novalidate>
+        <h3>撰寫評論</h3>
+        <p class="form-label">評分</p>
+        <div class="star-input" id="starInput" role="radiogroup" aria-label="評分">
+          <button type="button" data-score="1" aria-label="1 分">★</button>
+          <button type="button" data-score="2" aria-label="2 分">★</button>
+          <button type="button" data-score="3" aria-label="3 分">★</button>
+          <button type="button" data-score="4" aria-label="4 分">★</button>
+          <button type="button" data-score="5" aria-label="5 分">★</button>
+          <span id="starHint">請選擇分數</span>
+        </div>
+        <label class="form-label" for="reviewComment">心得</label>
+        <textarea id="reviewComment" rows="3" maxlength="200" placeholder="分享你對版型、布料或尺寸的感受（最多 200 字）"></textarea>
+        <p class="field-error" id="reviewError"></p>
+        <button type="submit" class="btn">送出評論</button>
+        <p class="hint">目前為前端預覽，評論只會暫時顯示在本頁，重新整理後就會消失。</p>
+      </form>
+    </section>
+
+    <!-- 相關商品 -->
+    <section>
+      <h2 class="section-title">同風格的其他作品</h2>
+      <div class="related-grid" id="related"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">NUI</a>
+
+                <p>Your idea. Your design. Your clothing.</p>
+                <p>將理想中的服裝變成現實。</p>
+
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram">
+                        <i data-lucide="instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+                        <i data-lucide="facebook"></i>
+                    </a>
+
+                    <a href="support.html#contact" aria-label="Contact">
+                        <i data-lucide="mail"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>客製化服務</h3>
+
+                <a href="customize.html">立即開始客製化</a>
+                <a href="customize.html">選擇布料</a>
+                <a href="consultation.html">設計諮詢</a>
+                <a href="gallery.html">製作案例</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>客戶支援</h3>
+
+                <a href="support.html#faq">常見問題</a>
+                <a href="support.html#size">尺寸指南</a>
+                <a href="support.html#shipping">配送資訊</a>
+                <a href="support.html#contact">聯絡我們</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>關於我們</h3>
+
+                <a href="about.html">品牌理念</a>
+                <a href="#">服務條款</a>
+                <a href="#">隱私權政策</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 NUI. All rights reserved.</p>
+
+            <div class="footer-language">
+                <i data-lucide="globe"></i>
+                <span>繁體中文</span>
+            </div>
+
+        </div>
+
+    </footer>
+
+  <script src="js/mock-data.js"></script>
+  <script src="js/chen-shared.js"></script>
+  <script src="js/product-data.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

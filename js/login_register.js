@@ -137,44 +137,47 @@ form.addEventListener("submit", function (event) {
 form.querySelector(".submit").disabled = false;
 
 // 四、桌機下拉選單與手機漢堡選單。
+// 全站已改用首頁的導覽列（js/header.js 負責漢堡選單），找不到舊選單時略過這段；陳調整
 const toggle = document.querySelector(".menu-toggle");
 const menu = document.getElementById("main-menu");
-const groups = menu.querySelectorAll("details");
-function closeMenu() {
-    groups.forEach(group => group.open = false);
-    menu.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "開啟選單");
-}
-toggle.addEventListener("click", function () {
-    if (menu.classList.contains("open")) {
-        closeMenu();
-    } else {
-        menu.classList.add("open");
-        toggle.setAttribute("aria-expanded", "true");
-        toggle.setAttribute("aria-label", "關閉選單");
+if (toggle && menu) {
+    const groups = menu.querySelectorAll("details");
+    function closeMenu() {
+        groups.forEach(group => group.open = false);
+        menu.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "開啟選單");
     }
-});
-groups.forEach(function (group) {
-    group.addEventListener("toggle", function () {
-        if (group.open) groups.forEach(other => { if (other !== group) other.open = false; });
+    toggle.addEventListener("click", function () {
+        if (menu.classList.contains("open")) {
+            closeMenu();
+        } else {
+            menu.classList.add("open");
+            toggle.setAttribute("aria-expanded", "true");
+            toggle.setAttribute("aria-label", "關閉選單");
+        }
     });
-});
-document.addEventListener("click", function (event) {
-    if (!event.target.closest(".site-header") || event.target.closest("a")) closeMenu();
-});
-document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape") return;
-    const group = menu.querySelector("details[open]");
-    if (group) {
-        group.open = false;
-        group.querySelector("summary").focus();
-    } else if (menu.classList.contains("open")) {
-        closeMenu();
-        toggle.focus();
-    }
-});
-window.matchMedia("(max-width: 900px)").addEventListener("change", closeMenu);
+    groups.forEach(function (group) {
+        group.addEventListener("toggle", function () {
+            if (group.open) groups.forEach(other => { if (other !== group) other.open = false; });
+        });
+    });
+    document.addEventListener("click", function (event) {
+        if (!event.target.closest(".site-header") || event.target.closest("a")) closeMenu();
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        const group = menu.querySelector("details[open]");
+        if (group) {
+            group.open = false;
+            group.querySelector("summary").focus();
+        } else if (menu.classList.contains("open")) {
+            closeMenu();
+            toggle.focus();
+        }
+    });
+    window.matchMedia("(max-width: 900px)").addEventListener("change", closeMenu);
+}
 
 // 五、預覽版保留組員的頁面入口。合併後，超連結使用 HTML 中的相對路徑。
 const topics = {

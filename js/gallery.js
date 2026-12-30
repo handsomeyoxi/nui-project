@@ -1,36 +1,8 @@
 // 製作案例（gallery.html）　負責人：陳
-// 風格代號來自 mock-data.js 的 STYLES；案例為設計示例，圖片授權與素材待甲班確認
+// 風格代號來自 mock-data.js 的 STYLES；商品資料來自 product-data.js
+// AI 輔助說明：篩選與卡片產生的程式由 Claude 協助撰寫，經組員測試與調整。
 
-const STYLE_INFO = {
-  casual:   { desc: "寬鬆舒適、好搭配，日常穿也不費力。", fit: "重視舒適、喜歡輕鬆穿搭的人", color: "#b9a88c" },
-  formal:   { desc: "俐落剪裁與挺版線條，展現專業感。", fit: "上班族、需要出席正式場合的人", color: "#2b2d33" },
-  avant:    { desc: "不對稱、解構與誇張比例，打破常規。", fit: "想表達個性、勇於嘗試的人", color: "#5a4e63" },
-  street:   { desc: "寬版、層次與運動元素，態度鮮明。", fit: "喜歡潮流文化與街頭穿搭的人", color: "#3f5168" },
-  minimal:  { desc: "少即是多，用乾淨線條與中性色呈現質感。", fit: "喜歡簡單耐看、不追流行的人", color: "#cfcac1" },
-  japanese: { desc: "寬袖、交領與自然材質，帶有和服的靈感。", fit: "喜歡東方元素與沉靜氛圍的人", color: "#7b6a58" }
-};
-
-// 設計示例資料：featured 精選；date 用來排序最新作品
-const CASES = [
-  { title: "週末寬版襯衫", style: "casual", type: "Shirt", fabric: "linen", featured: true, date: "2026-12-10" },
-  { title: "棉質日常長褲", style: "casual", type: "Pants", fabric: "cotton", featured: false, date: "2026-11-02" },
-  { title: "輕便亞麻套裝", style: "casual", type: "Set-up", fabric: "linen", featured: false, date: "2026-10-15" },
-  { title: "雙排扣西裝外套", style: "formal", type: "Jacket", fabric: "wool", featured: true, date: "2026-12-16" },
-  { title: "羊毛長版大衣", style: "formal", type: "Coat", fabric: "wool", featured: false, date: "2026-11-20" },
-  { title: "絲質正式襯衫", style: "formal", type: "Shirt", fabric: "silk", featured: false, date: "2026-09-28" },
-  { title: "不對稱剪裁外套", style: "avant", type: "Jacket", fabric: "wool", featured: true, date: "2026-12-12" },
-  { title: "解構拼接大衣", style: "avant", type: "Coat", fabric: "polyester", featured: false, date: "2026-10-30" },
-  { title: "立體摺線長褲", style: "avant", type: "Pants", fabric: "polyester", featured: false, date: "2026-09-12" },
-  { title: "寬版牛仔外套", style: "street", type: "Jacket", fabric: "denim", featured: true, date: "2026-12-05" },
-  { title: "工裝口袋長褲", style: "street", type: "Pants", fabric: "denim", featured: false, date: "2026-11-11" },
-  { title: "Oversize T 恤", style: "street", type: "T-Shirt", fabric: "cotton", featured: false, date: "2026-10-08" },
-  { title: "無領極簡襯衫", style: "minimal", type: "Shirt", fabric: "cotton", featured: true, date: "2026-11-28" },
-  { title: "直筒寬褲", style: "minimal", type: "Pants", fabric: "linen", featured: false, date: "2026-10-21" },
-  { title: "中性色套裝", style: "minimal", type: "Set-up", fabric: "wool", featured: false, date: "2026-09-05" },
-  { title: "交領和風上衣", style: "japanese", type: "Shirt", fabric: "linen", featured: true, date: "2026-12-01" },
-  { title: "寬袖羽織外套", style: "japanese", type: "Coat", fabric: "cotton", featured: false, date: "2026-11-15" },
-  { title: "絲質和風套裝", style: "japanese", type: "Set-up", fabric: "silk", featured: false, date: "2026-10-02" }
-];
+// 風格介紹 STYLE_INFO、商品 PRODUCTS、評論 PRODUCT_REVIEWS 放在 js/product-data.js（product.html 共用）
 
 const TYPES = ["T-Shirt", "Shirt", "Pants", "Jacket", "Coat", "Set-up"];
 const LATEST_COUNT = 6;
@@ -101,7 +73,7 @@ function setStyle(code) {
 }
 
 function renderCases() {
-  let list = CASES.filter(function (c) {
+  let list = PRODUCTS.filter(function (c) {
     return (filters.style === "all" || c.style === filters.style) &&
            (filters.type === "all" || c.type === filters.type) &&
            (filters.show !== "featured" || c.featured);
@@ -113,16 +85,21 @@ function renderCases() {
 
   document.getElementById("caseGrid").innerHTML = list.map(function (c) {
     const fabric = FABRICS.find(function (f) { return f.code === c.fabric; });
-    return '<article class="case-card">' +
-      '<div class="placeholder" style="background:linear-gradient(160deg,' + STYLE_INFO[c.style].color + "," + fabric.color + ')">' +
+    const info = STYLE_INFO[c.style];
+    const rv = reviewSummary(c.id);
+    return '<a class="case-card" href="product.html?id=' + c.id + '">' +
+      '<div class="placeholder fabric-photo" style="background:linear-gradient(160deg,' + info.color + "," + fabric.color + ')">' +
+        '<img src="' + info.photo + '" alt="' + c.title + '" loading="lazy" onerror="this.remove()">' +
         '<span class="demo-tag">設計示例</span>' +
         (c.featured ? '<span class="featured-tag">精選</span>' : "") +
       "</div>" +
       '<div class="case-info">' +
         "<h3>" + c.title + "</h3>" +
         "<p>" + styleName(c.style) + "・" + c.type + "・" + fabric.name + "</p>" +
+        '<p class="case-rating"><span class="stars">' + starText(rv.avg) + "</span> " + rv.avg.toFixed(1) + "（" + rv.count + " 則評論）</p>" +
+        '<p class="case-price">' + formatPrice(CLOTHING_PRICES[c.type] + fabric.extra) + " 起</p>" +
       "</div>" +
-      "</article>";
+      "</a>";
   }).join("");
 
   document.getElementById("resultCount").textContent = "共 " + list.length + " 個案例";

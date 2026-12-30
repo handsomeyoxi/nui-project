@@ -87,7 +87,7 @@ details[open] summary::after { transform: translateY(-1px) rotate(225deg); }
     margin-block: 60px 64px;
     --edge: 1px solid #222;
 }
-.member-tabs { align-self: start; }
+.member-tabs { align-self: start; display: block; margin-left: 0; }  /* 抵消 common.css 的 nav 樣式；陳調整 */
 .member-tabs a {
     display: flex;
     align-items: center;

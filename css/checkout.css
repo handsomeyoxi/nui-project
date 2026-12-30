@@ -67,7 +67,7 @@ small {
     font-weight: 400;
 }
 
-/* 頁首 */
+/* 頁首（全站導覽列改用首頁 header，這裡只套用在本頁標題區 .top；陳調整） */
 .top,
 main {
     width: min(86%, 986px);
@@ -75,7 +75,7 @@ main {
 }
 
 .top,
-nav,
+.top nav,
 .home,
 .total,
 .option,
@@ -104,7 +104,7 @@ h1 {
     line-height: 1.35;
 }
 
-nav {
+.top nav {
     margin-left: auto;
     gap: 36px;
 }
@@ -548,7 +548,7 @@ dialog button {
         font-size: 1.94rem;
     }
 
-    nav {
+    .top nav {
         grid-area: 1 / 2;
         gap: 18px;
         font-size: .91rem;

@@ -16,8 +16,8 @@ a:focus-visible { outline: 2px solid #111; outline-offset: 5px; }
     clip-path: inset(50%);
 }
 
-/* 頁首和置中的成功訊息 */
-header {
+/* 頁首和置中的成功訊息（全站導覽列改用首頁 header，原本的頁首樣式停用；陳調整） */
+.legacy-header {
     width: min(86%, 986px);
     margin: 26px auto 0;
     padding: 20px 0;
@@ -69,15 +69,14 @@ dd { margin-top: 12px; font-size: 1.13rem; line-height: 1.4; white-space: nowrap
 .home:hover, .home:focus-visible { color: #fff; background: #141414; }
 
 @media (max-width: 960px) {
-    header, main { width: 90%; }
+    main { width: 90%; }
     .product { gap: 16px; }
     .product img { width: 128px; }
 }
 
 /* 窄螢幕把三個金額與數量欄位移到商品下方 */
 @media (max-width: 760px) {
-    header, main { width: min(calc(100% - 40px), 520px); }
-    header { margin-top: 18px; padding: 14px 0; }
+    main { width: min(calc(100% - 40px), 520px); }
     .logo { font-size: 1.94rem; }
     h1 { margin: 40px auto 29px; width: 82%; padding-bottom: 22px; font-size: 1.88rem; }
     h2 { font-size: 1.25rem; }

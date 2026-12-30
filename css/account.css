@@ -53,7 +53,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .review:focus-visi
     grid-template-columns: 19.5% minmax(0, 1fr);
     margin-top: clamp(34px, 5.5vh, 64px);
 }
-.menu { align-self: start; }
+.menu { align-self: start; display: block; margin-left: 0; }  /* 抵消 common.css 的 nav 樣式；陳調整 */
 .menu a {
     display: flex;
     gap: 14px;
