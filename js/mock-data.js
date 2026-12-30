@@ -37,7 +37,7 @@ const ORDERS = [
     fabricUsage: 4, basePrice: 2600, fabricExtra: 600,
     image: "images/orders/1004.jpg",
     recipient: "王小明", address: "320 桃園市中壢區中北路 200 號",
-    payment: "銀行轉帳", status: 0
+    payment: "信用卡支付", status: 0
   },
   {
     id: 1003, member: "User03", date: "2026-12-16 17:00",
