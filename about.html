@@ -5,12 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>關於我們｜NUI</title>
     <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/common.css?v=3">
     <link rel="stylesheet" href="css/about.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/header.js" defer></script>
 </head>
 <body>
 <header>
         <a class="brand_name" href="index.html">NUI</a>
+        <button class="hamburger" type="button"
+                aria-label="開啟選單"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
         <nav>
             <div class="nav-item">
                 <a href="index.html#services">
@@ -25,7 +35,7 @@
                 </div>
             </div> 
             <div class="nav-item">
-                <a href="index.html#fabrics">布料 <span class="arrow">⌃</span></a>
+                <a href="materials.html">布料 <span class="arrow">⌃</span></a>
             
                 <div class="mega-menu">
                     <h3>布料</h3>
@@ -42,21 +52,21 @@
                         <div class="category">
                             <h4>合成纖維</h4>
                             <a href="materials.html#polyester">聚酯纖維</a>
-                            <a href="materials.html">尼龍</a>
-                            <a href="materials.html">彈性纖維</a>
+                            <a href="materials.html#nylon">尼龍</a>
+                            <a href="materials.html#spandex">彈性纖維</a>
                         </div>
 
                         <div class="category">
                             <h4>其他材質</h4>
-                            <a href="materials.html">絲絨</a>
+                            <a href="materials.html#velvet">絲絨</a>
                             <a href="materials.html#denim">牛仔布</a>
-                            <a href="materials.html">皮革</a>
+                            <a href="materials.html#leather">皮革</a>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="nav-item">
-                <a href="index.html#portfolio">
+                <a href="gallery.html">
                     製作案例 <span class="arrow">⌃</span>
                 </a>
 
@@ -93,7 +103,7 @@
                 </div>
             </div>
         <div class="nav-item">
-            <a href="index.html#support">
+            <a href="support.html">
                 客戶支援 <span class="arrow">⌃</span>
             </a>
 
@@ -104,18 +114,18 @@
                     <div class="category">
                         <h4>聯絡我們</h4>
 
-                        <a href="index.html#live-chat">
+                        <a href="support.html#contact">
                             線上客服
                             <small>即時諮詢與問題解答</small>
                         </a>
 
-                        <a href="index.html#email">
+                        <a href="support.html#contact">
                             電子郵件
                             <small>詳細需求與商務諮詢</small>
                         </a>
 
-                        <a href="index.html#line">LINE</a>
-                        <a href="index.html#whatsapp">WhatsApp</a>
+                        <a href="support.html#contact">LINE</a>
+                        <a href="support.html#contact">WhatsApp</a>
                     </div>
 
                     <div class="category">
@@ -142,14 +152,14 @@
 
         </nav>
         <div class="nav_action">
-            <a href="login.html">登入</a>
+            <a href="login.html?v=2">登入</a>
             <a href="register.html">註冊</a>            
         </div>
     </header>
 <main>
 <section id="about_us" class="about">
             <h1>關於我們</h1>
-            <p class="about-intro">（品牌理念）</p>
+            <p class="about-intro">「Your idea. Your design. Your clothing.」NUI 相信每個人都有自己的風格。從一張手繪草圖或穿搭照片出發，選擇布料與尺寸，我們把你心中理想的服裝變成現實。</p>
             <div class="team-grid">
     <article>
         <img class="team-photo" src="images/team-photo/an.jpg" alt="安井的照片">
@@ -214,7 +224,7 @@
 
                 <h3>客製化服務</h3>
 
-                <a href="upload.html">上傳設計圖</a>
+                <a href="customize.html">立即開始客製化</a>
                 <a href="customize.html">選擇布料</a>
                 <a href="consultation.html">設計諮詢</a>
                 <a href="gallery.html">製作案例</a>
