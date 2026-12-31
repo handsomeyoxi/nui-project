@@ -7,6 +7,7 @@
 //       setStatus() 改成更新資料庫的狀態欄位。
 (function () {
   const KEY = "nui.orders.demo";
+  const REVIEW_KEY = "nui.reviews.demo";
   const FIRST_ID = 1005;   // 示範訂單用到 #1004，新訂單從 #1005 開始
 
   const FABRIC_NAMES = {
@@ -79,6 +80,20 @@
       order.status = status;
       write(list);
       return true;
+    },
+
+    // 會員中心的評論：依「會員 Email + 訂單編號」存起來，重新整理或重新登入都還在
+    // 乙班：改成寫入資料庫的評論資料表
+    getReview: function (email, orderId) {
+      try { return (JSON.parse(localStorage.getItem(REVIEW_KEY)) || {})[email + ":" + orderId] || null; }
+      catch (e) { return null; }
+    },
+
+    saveReview: function (email, orderId, review) {
+      let all = {};
+      try { all = JSON.parse(localStorage.getItem(REVIEW_KEY)) || {}; } catch (e) { all = {}; }
+      all[email + ":" + orderId] = review;
+      try { localStorage.setItem(REVIEW_KEY, JSON.stringify(all)); return true; } catch (e) { return false; }
     },
 
     // 給會員中心「歷史消費」用的格式

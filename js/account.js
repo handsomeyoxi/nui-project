@@ -250,14 +250,24 @@ function appendReview(order) {
             return;
         }
         order.review = { score: Number(score.value), comment: comment.value.trim() };
+        // 陳調整：評論存起來，重新整理後還在（乙班：改成送到後端）
+        const member = window.NUIAuth && NUIAuth.get();
+        const kept = member && window.NUIOrders && NUIOrders.saveReview(member.email, order.id, order.review);
         showSavedReview();
         closeEditor();
-        reviewResult.textContent = orderNumber(order) + " 的評論已在本次預覽儲存";
+        reviewResult.textContent = orderNumber(order) + (kept ? " 的評論已儲存" : " 的評論已在本次預覽儲存");
     });
     showSavedReview();
     reviews.append(row);
 }
 
+// 陳調整：帶入這位會員之前存過的評論
+if (window.NUIAuth && NUIAuth.get() && window.NUIOrders) {
+    orders.forEach(order => {
+        const saved = NUIOrders.getReview(NUIAuth.get().email, order.id);
+        if (saved) order.review = saved;
+    });
+}
 document.getElementById("order-count").textContent = "共 " + orders.length + " 筆";
 orders.forEach((order, i) => {
     const row = appendOrder(order);
