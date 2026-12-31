@@ -130,7 +130,15 @@ profile.addEventListener("submit", event => {
         select.value = chosen;
     }
     resetButton.hidden = true;
-    profileResult.textContent = "已在本次預覽儲存個人資料";
+    // 陳調整：存進會員資料，重新登入後還在（乙班：改成送到後端）
+    const saved = window.NUIAuth && NUIAuth.saveProfile({
+        displayName: profile.elements.displayName.value.trim(),
+        height: profile.elements.height.value,
+        weight: profile.elements.weight.value,
+        fabric: profile.elements.fabric.value,
+        style: profile.elements.style.value
+    });
+    profileResult.textContent = saved ? "個人資料已儲存" : "已在本次預覽儲存個人資料";
 });
 
 // 三、產生歷史消費紀錄，訂單的布料與風格不隨個人偏好更動。

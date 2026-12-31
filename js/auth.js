@@ -77,6 +77,21 @@
       return { ok: true, user: startSession(member) };
     },
 
+    // 會員中心「儲存變更」：把姓名、身高、體重、偏好存進這位會員的資料，下次登入還在
+    // 乙班：改成送到 JSP 更新資料庫的會員資料
+    saveProfile: function (profile) {
+      const user = NUIAuth.get();
+      if (!user) return false;
+      const list = readMembers();
+      const member = list.find(function (m) { return m.email === user.email; });
+      if (!member) return false;
+      member.profile = profile;
+      if (profile.displayName) member.name = profile.displayName;
+      saveMembers(list);
+      startSession(member);   // 右上角和會員中心的名字跟著更新
+      return true;
+    },
+
     logout: function () {
       sessionStorage.removeItem(SESSION_KEY);
     },
@@ -126,8 +141,14 @@
         else Array.from(field.options).forEach(function (o) { o.defaultSelected = o.selected; });
       };
       setField("displayName", user.name);
-      // 新註冊的會員：身高、體重、偏好還沒填，不顯示示範資料
-      if (!user.demo) ["height", "weight", "fabric", "style"].forEach(function (n) { setField(n, ""); });
+      const saved = (findMember(user.email) || {}).profile;
+      if (saved) {
+        // 有存過個人資料：帶入上次儲存的內容
+        ["height", "weight", "fabric", "style"].forEach(function (n) { setField(n, saved[n] || ""); });
+      } else if (!user.demo) {
+        // 新註冊的會員：身高、體重、偏好還沒填，不顯示示範資料
+        ["height", "weight", "fabric", "style"].forEach(function (n) { setField(n, ""); });
+      }
       const type = document.querySelector(".member-type");
       if (type && user.role === "admin") type.textContent = "管理員";
     }
