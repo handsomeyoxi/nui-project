@@ -127,14 +127,23 @@ form.addEventListener("submit", function (event) {
         return;
     }
     if (previewOnly) {
-        // 前端模擬登入（js/auth.js）：註冊或登入成功後記住會員，並回到原本要去的頁面；陳調整
+        // 前端模擬註冊與登入（js/auth.js）：只有註冊過的 Email 才能登入，成功後回到原本要去的頁面；陳調整
         // 乙班：接上 JSP 後由後端驗證帳密並建立 session，這段模擬可移除
+        if (!window.NUIAuth) return;
+        const result = confirmPassword
+            ? NUIAuth.register(username.value, password.value)
+            : NUIAuth.login(username.value, password.value);
+        if (!result.ok) {
+            feedback.classList.add("error");
+            feedback.textContent = result.message;
+            (confirmPassword ? username : (result.message.indexOf("密碼") === 0 ? password : username)).focus();
+            return;
+        }
         feedback.classList.remove("error");
-        const user = window.NUIAuth ? NUIAuth.login(username.value.trim()) : null;
         feedback.textContent = confirmPassword
             ? "註冊成功，已自動登入，正在前往下一步…"
             : "登入成功，正在前往下一步…";
-        if (user) setTimeout(function () { location.href = NUIAuth.nextPage(user); }, 900);
+        setTimeout(function () { location.href = NUIAuth.nextPage(result.user); }, 900);
     }
 });
 

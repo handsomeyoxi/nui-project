@@ -28,6 +28,10 @@ const orders = [
         review: { score: 90, comment: "褲管寬度剛好，搭球鞋時褲腳不會拖地。" }
     }
 ];
+// 只有示範帳號（demo@nui.com）顯示上面的示範訂單；新註冊的會員從沒有紀錄開始。陳調整
+// 乙班：改為查詢登入會員自己的委託
+if (window.NUIAuth && NUIAuth.get() && !NUIAuth.get().demo) orders.length = 0;
+
 
 function orderNumber(order) {
     return "#" + String(order.id).padStart(5, "0");

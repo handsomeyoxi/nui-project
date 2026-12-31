@@ -1,9 +1,18 @@
-// 會員登入狀態（前端模擬）　負責人：陳
+// 會員註冊與登入（前端模擬）　負責人：陳
 // AI 輔助說明：本檔由 Claude 協助撰寫，經組員測試與調整。
 // 規則：瀏覽、客製化、購物車不用登入；結帳與會員中心必須先登入，登入後自動回到原本的頁面。
-// 乙班：接上後端後，登入狀態改由 JSP session 判斷（checkout.jsp、account.jsp 未登入時導向 login），本檔的 sessionStorage 模擬即可移除。
+//       只有註冊過的 Email 才能登入，密碼錯誤或尚未註冊都會提示。
+// 示範帳號：demo@nui.com / demo1234（一般會員，有示範訂單）、admin@nui.com / admin1234（管理員）
+// 乙班：接上後端後，註冊資料改存資料庫、登入由 JSP 驗證帳密並建立 session，
+//       本檔用 localStorage 模擬的會員資料與 sessionStorage 登入狀態即可移除。
 (function () {
-  const KEY = "nui.member.demo";
+  const SESSION_KEY = "nui.member.demo";     // 目前登入的會員（關閉瀏覽器即登出）
+  const MEMBERS_KEY = "nui.members.demo";    // 已註冊的會員（示範用，存在這台瀏覽器）
+
+  const DEMO_MEMBERS = [
+    { email: "demo@nui.com", password: "demo1234", memberId: "NUI0008", name: "林以安", role: "member", demo: true },
+    { email: "admin@nui.com", password: "admin1234", memberId: "NUI0001", name: "管理員", role: "admin", demo: true }
+  ];
 
   function currentPage() {
     return (location.pathname.split("/").pop() || "index.html") + location.search;
@@ -14,18 +23,62 @@
     return /^[a-z0-9_-]+\.html(\?[^#]*)?$/i.test(next || "") ? next : "";
   }
 
+  function readMembers() {
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem(MEMBERS_KEY)) || []; } catch (e) { list = []; }
+    DEMO_MEMBERS.forEach(function (d) {
+      if (!list.some(function (m) { return m.email === d.email; })) list.push(d);
+    });
+    return list;
+  }
+
+  function saveMembers(list) {
+    try { localStorage.setItem(MEMBERS_KEY, JSON.stringify(list)); } catch (e) { /* 無法儲存時只在本頁有效 */ }
+  }
+
+  function findMember(email) {
+    return readMembers().find(function (m) { return m.email === email.toLowerCase(); });
+  }
+
+  // 存進登入狀態的資料不含密碼
+  function startSession(m) {
+    const user = { email: m.email, memberId: m.memberId, name: m.name, role: m.role, demo: !!m.demo };
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
+    return user;
+  }
+
   const NUIAuth = {
     get: function () {
-      try { return JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { return null; }
+      try { return JSON.parse(sessionStorage.getItem(SESSION_KEY)); } catch (e) { return null; }
     },
-    login: function (email) {
-      // 會員以 Email 登入；示範用：admin@nui.com 視為管理員
-      const user = { email: email, role: email.toLowerCase() === "admin@nui.com" ? "admin" : "member" };
-      sessionStorage.setItem(KEY, JSON.stringify(user));
-      return user;
+
+    // 註冊：Email 不可重複；成功後自動登入
+    register: function (email, password) {
+      email = email.trim().toLowerCase();
+      if (findMember(email)) return { ok: false, message: "這個 Email 已經註冊過了，請直接登入。" };
+      const list = readMembers();
+      const member = {
+        email: email,
+        password: password,                                   // 示範用；正式版由後端加密儲存
+        memberId: "NUI" + String(list.length + 9).padStart(4, "0"),
+        name: email.split("@")[0],
+        role: "member"
+      };
+      list.push(member);
+      saveMembers(list);
+      return { ok: true, user: startSession(member) };
     },
+
+    // 登入：必須是註冊過的 Email，且密碼正確
+    login: function (email, password) {
+      const member = findMember(email.trim());
+      if (!member) return { ok: false, message: "這個 Email 尚未註冊，請先免費註冊。" };
+      if (member.password !== password) return { ok: false, message: "密碼錯誤，請再試一次。" };
+      return { ok: true, user: startSession(member) };
+    },
+
     logout: function () {
-      sessionStorage.removeItem(KEY);
+      sessionStorage.removeItem(SESSION_KEY);
     },
     loginUrl: function (next) {
       return "login.html?reason=login&next=" + encodeURIComponent(next);
@@ -58,6 +111,16 @@
       document.getElementById("logout-link").addEventListener("click", function () {
         NUIAuth.logout();
       });
+    }
+
+    // 會員中心：顯示目前登入會員的編號與姓名
+    const memberId = document.getElementById("member-id");
+    if (memberId && user) {
+      memberId.textContent = user.memberId;
+      const nameInput = document.querySelector('#profile-form input[name="displayName"]');
+      if (nameInput) { nameInput.value = user.name; nameInput.defaultValue = user.name; }
+      const type = document.querySelector(".member-type");
+      if (type && user.role === "admin") type.textContent = "管理員";
     }
 
     // 購物車「直接去結帳」：沒登入先導到登入頁，登入後回到結帳頁
