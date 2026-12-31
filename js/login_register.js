@@ -165,6 +165,9 @@ form.addEventListener("submit", function (event) {
         feedback.classList.remove("error");
         feedback.textContent = "註冊成功！請用剛剛註冊的 Email 與密碼登入。";
         password.focus();
+    } else if (params.get("reason") === "admin") {
+        feedback.classList.add("error");
+        feedback.textContent = "管理後台需要管理員帳號，請先登入。";
     } else if (params.get("reason") === "login") {
         feedback.classList.add("error");
         feedback.textContent = "請先登入會員，再繼續結帳。還沒有帳戶可以先免費註冊。";

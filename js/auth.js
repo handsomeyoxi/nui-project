@@ -14,6 +14,12 @@
     { email: "admin@nui.com", password: "admin1234", memberId: "NUI0001", name: "管理員", role: "admin", demo: true }
   ];
 
+  const ADMIN_PAGES = ["orders.html", "admin.html"];   // 管理後台，只有管理員能進
+
+  function isAdminPage(page) {
+    return ADMIN_PAGES.indexOf(String(page || "").split("?")[0]) !== -1;
+  }
+
   function currentPage() {
     return (location.pathname.split("/").pop() || "index.html") + location.search;
   }
@@ -101,9 +107,26 @@
     // 登入後要回去的頁面
     nextPage: function (user) {
       const next = safeNext(new URLSearchParams(location.search).get("next"));
-      if (next) return next;
+      // 一般會員不會被送進管理後台
+      if (next && !(isAdminPage(next) && !(user && user.role === "admin"))) return next;
       return user && user.role === "admin" ? "orders.html" : "account.html";
     },
+    // 管理後台用：沒登入先到登入頁；登入的是一般會員就導回首頁
+    // 乙班：改成由 JSP 檢查 session 裡的會員身分，不是管理員就拒絕
+    requireAdmin: function (next) {
+      const user = this.get();
+      if (!user) {
+        location.replace("login.html?reason=admin&next=" + encodeURIComponent(next || currentPage()));
+        return false;
+      }
+      if (user.role !== "admin") {
+        alert("此頁面僅限管理員使用。");
+        location.replace("index.html");
+        return false;
+      }
+      return true;
+    },
+
     // 沒登入就導到登入頁，登入後回到這一頁
     require: function (next) {
       if (this.get()) return true;
@@ -151,6 +174,12 @@
       }
       const type = document.querySelector(".member-type");
       if (type && user.role === "admin") type.textContent = "管理員";
+    }
+
+    // 管理後台左側的「登出」：真的登出再回到登入頁
+    const adminLogout = document.getElementById("admin-logout");
+    if (adminLogout) {
+      adminLogout.addEventListener("click", function () { NUIAuth.logout(); });
     }
 
     // 購物車「直接去結帳」：沒登入先導到登入頁，登入後回到結帳頁
