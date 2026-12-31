@@ -89,9 +89,10 @@ function comparePasswords() {
 }
 
 function validate() {
-    if (username.value.trim() === "") return [username, "請輸入帳號。"];
-    if (confirmPassword && !username.validity.valid) {
-        return [username, "帳號請輸入 3–20 個英文字母、數字或底線。"];
+    // 會員帳號統一使用 Email（登入與註冊都檢查格式）；陳調整
+    if (username.value.trim() === "") return [username, "請輸入 Email。"];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username.value.trim())) {
+        return [username, "Email 格式不正確，例如 you@example.com。"];
     }
     if (!password.value) return [password, "請輸入密碼。"];
     if (confirmPassword) {
@@ -129,7 +130,7 @@ form.addEventListener("submit", function (event) {
         // 前端模擬登入（js/auth.js）：註冊或登入成功後記住會員，並回到原本要去的頁面；陳調整
         // 乙班：接上 JSP 後由後端驗證帳密並建立 session，這段模擬可移除
         feedback.classList.remove("error");
-        const user = window.NUIAuth ? NUIAuth.login(form.username.value.trim()) : null;
+        const user = window.NUIAuth ? NUIAuth.login(username.value.trim()) : null;
         feedback.textContent = confirmPassword
             ? "註冊成功，已自動登入，正在前往下一步…"
             : "登入成功，正在前往下一步…";

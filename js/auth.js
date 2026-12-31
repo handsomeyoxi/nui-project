@@ -18,9 +18,9 @@
     get: function () {
       try { return JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { return null; }
     },
-    login: function (username) {
-      // 示範用：帳號 admin 視為管理員
-      const user = { username: username, role: username.toLowerCase() === "admin" ? "admin" : "member" };
+    login: function (email) {
+      // 會員以 Email 登入；示範用：admin@nui.com 視為管理員
+      const user = { email: email, role: email.toLowerCase() === "admin@nui.com" ? "admin" : "member" };
       sessionStorage.setItem(KEY, JSON.stringify(user));
       return user;
     },

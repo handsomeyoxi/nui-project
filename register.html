@@ -179,13 +179,13 @@
 
                 <div class="field">
                     <div class="label-row">
-                        <label for="username">帳號</label>
-                        <small id="username-hint">3–20 個英文字母、數字或底線</small>
+                        <label for="username">Email</label>
+                        <small id="username-hint">註冊後以 Email 登入</small>
                     </div>
                     <div class="control">
-                        <input type="text" id="username" name="username" aria-describedby="username-hint" placeholder="Username"
-                               autocomplete="username" autocapitalize="none" spellcheck="false"
-                               pattern="[A-Za-z0-9_]{3,20}" minlength="3" maxlength="20" required>
+                        <!-- 會員帳號統一使用 Email；陳調整 -->
+                        <input type="email" id="username" name="email" aria-describedby="username-hint" placeholder="you@example.com"
+                               autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="100" required>
                     </div>
                 </div>
                 <div class="field">
