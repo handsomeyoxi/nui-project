@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>訂單管理｜NUI. Admin</title>
   <script src="js/auth.js"></script>
-  <!-- 陳：管理後台只限管理員（admin@nui.com），一般會員與未登入者會被擋下 -->
+  <!-- 只限管理員可看（admin@nui.com）-->
   <script>NUIAuth.requireAdmin();</script>
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/chen-shared.css">
@@ -31,13 +31,12 @@
     </aside>
 
     <main class="admin-main">
-      <!-- 列表畫面 -->
       <div id="listView">
         <h1>訂單管理</h1>
         <p class="sub">查看所有客製化服裝委託</p>
 
         <div class="list-toolbar">
-          <div class="tabs" id="statusFilter"><!-- 由 JS 產生狀態篩選按鈕 --></div>
+          <div class="tabs" id="statusFilter"></div>
           <input type="search" id="searchInput" class="search-input" placeholder="搜尋編號或會員">
         </div>
 
@@ -54,7 +53,6 @@
         </div>
       </div>
 
-      <!-- 詳情畫面 -->
       <div id="detailView" hidden>
         <button class="back-link" id="backBtn">← 返回訂單列表</button>
 

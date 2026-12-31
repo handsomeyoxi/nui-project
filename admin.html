@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>布料管理｜NUI. Admin</title>
   <script src="js/auth.js"></script>
-  <!-- 陳：管理後台只限管理員（admin@nui.com），一般會員與未登入者會被擋下 -->
+  <!-- 陳：管理後台只限管理員（admin@nui.com）-->
   <script>NUIAuth.requireAdmin();</script>
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/chen-shared.css">
@@ -35,7 +35,7 @@
       <p class="sub">管理六種布料的追加費用與庫存數量</p>
 
       <div class="admin-fabric-layout">
-        <div class="fabric-grid" id="fabricGrid"><!-- 由 JS 產生布料卡片 --></div>
+        <div class="fabric-grid" id="fabricGrid"></div>
 
         <form class="panel edit-panel" id="editForm" novalidate>
           <h2>編輯布料</h2>
