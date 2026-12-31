@@ -553,34 +553,5 @@
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 <!-- 輪播廣告與布料展示：js/script.js（陳補回，移除後首頁輪播會停住） -->
 <script src="js/script.js"></script>
-<script>
-(() => {
-  const data = {
-    Cotton:    ["cotton",    "棉",       "柔軟舒適，具有良好的透氣性，適合日常穿著。"],
-    Linen:     ["linen",     "亞麻",     "輕盈透氣、帶自然紋理，適合夏季服裝。"],
-    Wool:      ["wool",      "羊毛",     "保暖且有彈性，適合外套與秋冬服裝。"],
-    Silk:      ["silk",      "絲綢",     "觸感滑順、光澤柔和，適合正式服裝。"],
-    Denim:     ["denim",     "丹寧",     "厚實耐磨，適合外套與褲裝。"],
-    Polyester: ["polyester", "聚酯纖維", "耐用、不易皺，容易清洗保養。"]
-  };
-  const items = document.querySelectorAll(".material-item");
-
-  items.forEach(item => {
-    const show = () => {
-      const name = item.querySelector("strong").textContent.trim();
-      const [file, zh, text] = data[name];
-      const img = document.getElementById("material-image");
-      img.src = `images/fabrics/${file}.jpg`;
-      img.alt = name;
-      document.getElementById("material-title").textContent = `${name} — ${zh}`;
-      document.getElementById("material-text").textContent = text;
-      items.forEach(i => i.classList.toggle("active", i === item));
-    };
-    item.addEventListener("mouseenter", show); // 滑鼠滑入
-    item.addEventListener("focus", show);      // 鍵盤選取
-    item.addEventListener("click", show);      // 手機點擊
-  });
-})();
-</script>
 </body>
 </html>
