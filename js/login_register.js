@@ -126,12 +126,32 @@ form.addEventListener("submit", function (event) {
         return;
     }
     if (previewOnly) {
+        // 前端模擬登入（js/auth.js）：註冊或登入成功後記住會員，並回到原本要去的頁面；陳調整
+        // 乙班：接上 JSP 後由後端驗證帳密並建立 session，這段模擬可移除
         feedback.classList.remove("error");
+        const user = window.NUIAuth ? NUIAuth.login(form.username.value.trim()) : null;
         feedback.textContent = confirmPassword
-            ? "格式檢查通過。預覽模式不會送出資料或建立帳戶。"
-            : "欄位已填妥。預覽模式不會送出資料或登入帳戶。";
+            ? "註冊成功，已自動登入，正在前往下一步…"
+            : "登入成功，正在前往下一步…";
+        if (user) setTimeout(function () { location.href = NUIAuth.nextPage(user); }, 900);
     }
 });
+
+// 從購物車被導來登入時：顯示提示，並讓「註冊／登入」連結保留要回去的頁面；陳調整
+(function () {
+    const params = new URLSearchParams(location.search);
+    const next = params.get("next");
+    if (params.get("reason") === "login") {
+        feedback.classList.add("error");
+        feedback.textContent = "請先登入會員，再繼續結帳。還沒有帳戶可以先免費註冊。";
+    }
+    if (next) {
+        document.querySelectorAll('a[href="register.html"], a[href="login.html"]').forEach(function (link) {
+            if (link.closest(".nav_action")) return;
+            link.href = link.getAttribute("href") + "?next=" + encodeURIComponent(next);
+        });
+    }
+})();
 
 // 預覽攔截準備好才啟用送出按鈕。
 form.querySelector(".submit").disabled = false;
