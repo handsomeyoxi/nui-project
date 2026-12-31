@@ -31,6 +31,8 @@ const orders = [
 // 只有示範帳號（demo@nui.com）顯示上面的示範訂單；新註冊的會員從沒有紀錄開始。陳調整
 // 乙班：改為查詢登入會員自己的委託
 if (window.NUIAuth && NUIAuth.get() && !NUIAuth.get().demo) orders.length = 0;
+// 陳調整：加上這位會員在結帳送出的委託（order-store.js），新的排最前面
+if (window.NUIAuth && NUIAuth.get() && window.NUIOrders) orders.unshift(...NUIOrders.forMember(NUIAuth.get().email));
 
 
 function orderNumber(order) {

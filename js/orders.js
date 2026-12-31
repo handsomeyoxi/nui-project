@@ -1,6 +1,9 @@
 // 管理者委託及訂單管理（orders.html）　負責人：陳
 // 資料來源：mock-data.js 的 ORDERS、FABRICS、ORDER_STATUS（之後由乙班改為後端資料）
 
+// 陳：結帳新增的委託（order-store.js）排在前面，後面接示範訂單
+const ALL_ORDERS = (window.NUIOrders ? NUIOrders.list() : []).concat(ORDERS);
+
 let currentFilter = "all";   // 目前的狀態篩選："all" 或狀態代碼 1～5
 let currentOrder = null;     // 目前打開的訂單
 
@@ -45,7 +48,7 @@ function renderList() {
   const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
   const tbody = document.getElementById("orderTableBody");
 
-  const list = ORDERS.filter(function (o) {
+  const list = ALL_ORDERS.filter(function (o) {
     const matchStatus = currentFilter === "all" || o.status === Number(currentFilter);
     const matchKeyword = keyword === "" ||
       String(o.id).includes(keyword) ||
@@ -78,10 +81,10 @@ function renderList() {
 // ---------- 詳情 ----------
 
 function openDetail(id) {
-  currentOrder = ORDERS.find(function (o) { return o.id === id; });
+  currentOrder = ALL_ORDERS.find(function (o) { return o.id === id; });
   if (!currentOrder) return;
   const o = currentOrder;
-  const fabric = getFabric(o.fabric);
+  const fabric = getFabric(o.fabric) || { en: o.fabric, name: "", color: "#ddd" };
 
   document.getElementById("crumbId").textContent = "#" + o.id;
   document.getElementById("detailTitle").textContent = "訂單 #" + o.id;
@@ -103,7 +106,7 @@ function openDetail(id) {
     "<div><dt>服裝類型</dt><dd>" + o.type + "</dd></div>" +
     "<div><dt>布料</dt><dd>" + fabric.en + "　" + fabric.name + "</dd></div>" +
     "<div><dt>尺寸方式</dt><dd>" + o.sizeMode + "</dd></div>" +
-    "<div><dt>布料使用量</dt><dd>" + o.fabricUsage + " 單位</dd></div>";
+    "<div><dt>布料使用量</dt><dd>" + (o.fabricUsage == null ? "待設計師評估" : o.fabricUsage + " 單位") + "</dd></div>";
 
   // 尺寸表（標準尺寸沒有細項就不顯示）
   const sizeTable = document.getElementById("sizeTable");
@@ -127,7 +130,7 @@ function openDetail(id) {
   // 金額
   document.getElementById("basePrice").textContent = formatPrice(o.basePrice);
   document.getElementById("fabricExtra").textContent = formatPrice(o.fabricExtra);
-  document.getElementById("fabricUsage").textContent = o.fabricUsage + " 單位";
+  document.getElementById("fabricUsage").textContent = o.fabricUsage == null ? "待評估" : o.fabricUsage + " 單位";
   document.getElementById("totalPrice").textContent = formatPrice(getTotal(o));
 
   switchTab("specTab");
@@ -193,6 +196,7 @@ function saveStatus() {
   }
 
   currentOrder.status = newStatus;   // 乙班：這裡改為送出到後端更新
+  if (currentOrder.saved && window.NUIOrders) NUIOrders.setStatus(currentOrder.id, newStatus);
   renderStatus();
   showToast("訂單 #" + currentOrder.id + " 已更新為「" + statusName(newStatus) + "」");
 }

@@ -137,10 +137,24 @@ checkout.addEventListener("submit", function (event) {
             return;
         }
 
+        // 陳調整：把委託存進訂單暫存，管理員後台和會員中心才看得到（乙班：改成送到後端）
+        let savedOrder = null;
+        if (window.NUIOrders) {
+            try {
+                savedOrder = NUIOrders.add(state.item, {
+                    receiver: checkout.elements.receiver.value.trim(),
+                    address: checkout.elements.address.value.trim(),
+                    payment: checkout.elements.payment.value
+                }, window.NUIAuth ? NUIAuth.get() : null);
+            } catch (error) {
+                savedOrder = null;
+            }
+        }
+
         state.receipt = {
             item: state.item,
             payment: checkout.elements.payment.value,
-            orderNumber: Date.now()
+            orderNumber: savedOrder ? savedOrder.id : Date.now()
         };
 
         state.item = null;
