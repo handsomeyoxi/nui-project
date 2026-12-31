@@ -215,7 +215,7 @@ document.querySelectorAll("[data-section]").forEach(function (link) {
         const [title, text] = topics[link.dataset.section];
         info.querySelector("h2").textContent = title;
         info.querySelector("p").textContent = text;
-        closeMenu();
+        if (typeof closeMenu === "function") closeMenu();   // 舊選單已移除時略過；陳調整
         info.showModal();
     });
 });
