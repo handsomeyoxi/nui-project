@@ -140,9 +140,17 @@ form.addEventListener("submit", function (event) {
             return;
         }
         feedback.classList.remove("error");
-        feedback.textContent = confirmPassword
-            ? "註冊成功，已自動登入，正在前往下一步…"
-            : "登入成功，正在前往下一步…";
+        if (confirmPassword) {
+            // 註冊成功：帶著 Email 到登入頁，請會員用新帳號登入（保留登入後要回去的頁面）
+            feedback.textContent = "註冊成功！正在前往登入頁…";
+            const next = new URLSearchParams(location.search).get("next");
+            setTimeout(function () {
+                location.href = "login.html?registered=" + encodeURIComponent(result.email) +
+                    (next ? "&next=" + encodeURIComponent(next) : "");
+            }, 900);
+            return;
+        }
+        feedback.textContent = "登入成功，正在前往下一步…";
         setTimeout(function () { location.href = NUIAuth.nextPage(result.user); }, 900);
     }
 });
@@ -151,7 +159,13 @@ form.addEventListener("submit", function (event) {
 (function () {
     const params = new URLSearchParams(location.search);
     const next = params.get("next");
-    if (params.get("reason") === "login") {
+    if (params.get("registered")) {
+        // 剛註冊完：預先帶入 Email，提示用新帳號登入
+        username.value = params.get("registered");
+        feedback.classList.remove("error");
+        feedback.textContent = "註冊成功！請用剛剛註冊的 Email 與密碼登入。";
+        password.focus();
+    } else if (params.get("reason") === "login") {
         feedback.classList.add("error");
         feedback.textContent = "請先登入會員，再繼續結帳。還沒有帳戶可以先免費註冊。";
     }

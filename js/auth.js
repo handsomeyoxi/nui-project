@@ -52,7 +52,7 @@
       try { return JSON.parse(sessionStorage.getItem(SESSION_KEY)); } catch (e) { return null; }
     },
 
-    // 註冊：Email 不可重複；成功後自動登入
+    // 註冊：Email 不可重複；成功後不自動登入，請會員到登入頁用新帳號登入
     register: function (email, password) {
       email = email.trim().toLowerCase();
       if (findMember(email)) return { ok: false, message: "這個 Email 已經註冊過了，請直接登入。" };
@@ -66,7 +66,7 @@
       };
       list.push(member);
       saveMembers(list);
-      return { ok: true, user: startSession(member) };
+      return { ok: true, email: email };
     },
 
     // 登入：必須是註冊過的 Email，且密碼正確
@@ -117,8 +117,17 @@
     const memberId = document.getElementById("member-id");
     if (memberId && user) {
       memberId.textContent = user.memberId;
-      const nameInput = document.querySelector('#profile-form input[name="displayName"]');
-      if (nameInput) { nameInput.value = user.name; nameInput.defaultValue = user.name; }
+      const form = document.getElementById("profile-form");
+      const setField = function (name, value) {
+        const field = form && form.querySelector('[name="' + name + '"]');
+        if (!field) return;
+        field.value = value;
+        if (field.tagName === "INPUT") field.defaultValue = value;
+        else Array.from(field.options).forEach(function (o) { o.defaultSelected = o.selected; });
+      };
+      setField("displayName", user.name);
+      // 新註冊的會員：身高、體重、偏好還沒填，不顯示示範資料
+      if (!user.demo) ["height", "weight", "fabric", "style"].forEach(function (n) { setField(n, ""); });
       const type = document.querySelector(".member-type");
       if (type && user.role === "admin") type.textContent = "管理員";
     }
