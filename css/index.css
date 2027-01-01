@@ -148,11 +148,11 @@ nav-item :hover .arrow {
 }
 
 .slide1 {
-    background-image: url("../images/home/hero/hero1.png");
+    background-image: url(""https://raw.githubusercontent.com/handsomeyoxi/nui-project/main//images/home/hero/hero1.png");
 }
 
 .slide2 {
-    background-image: url("../images/home/hero/hero2.png");
+    background-image: url(""https://raw.githubusercontent.com/handsomeyoxi/nui-project/main//images/home/hero/hero2.png");
 }
 
 .slide2 .slide-content h1,
@@ -161,7 +161,7 @@ nav-item :hover .arrow {
 }
 
 .slide3 {
-    background-image: url("../images/home/hero/hero3.png");
+    background-image: url(""https://raw.githubusercontent.com/handsomeyoxi/nui-project/main//images/home/hero/hero3.png");
 }
 
 .slide3 {
