@@ -134,7 +134,14 @@ function animate(time) {
 updateIndicators();
 requestAnimationFrame(animate);
 
-if (window.lucide) lucide.createIcons();
+function drawIcons() {
+    if (window.lucide) {
+        lucide.createIcons();
+    } else {
+        setTimeout(drawIcons, 100); 
+    }
+}
+drawIcons();
 
 const materials = [
     {
