@@ -6,8 +6,6 @@
     street:["街頭風格","落肩、工裝與大膽配色。","street"],
     minimal:["極簡風格","乾淨線條、低彩度，重視版型。","minimal"],
     japanese:["和風設計","交領、寬袖與自然布料。","japanese"],
-    suit:["西裝套裝","成套剪裁、結構感強，適合商務與正式場合。","suit"],
-    outfit:["整體穿搭","從上衣、下身到配件與鞋履的完整搭配，注重整體比例與風格一致性。","outfit"],
   };
   const types = {top:"上衣",pants:"褲子",outer:"外套",suit:"套裝作品",outfit:"整體穿搭"};
   const folders = {
@@ -94,4 +92,5 @@
   $("showFilter").onclick = e => { if (e.target.dataset.show) { show = e.target.dataset.show; render(); } };
   $("typeFilter").onchange = render;
   render();
+  if (location.search) $("resultCount").scrollIntoView({ block: "center" });
 })();
