@@ -16,7 +16,7 @@ let isMoving = false;
 let isPaused = hero.matches(":hover");
 
 let elapsed = 0;
-let duration = 5000;
+let duration = 3000;
 let lastTime = null;
 
 carousel.style.transition = "none";
