@@ -373,13 +373,12 @@ nav-item :hover .arrow {
     margin-top: 15px;
 }
 
-.process-step svg {
+.process-icon {
     display: block;
     width: 45px;
     height: 45px;
-    stroke-width: 1.5;
+    object-fit: contain;
     margin: 25px auto;
-    color: black;
 }
 
 .process-step {
