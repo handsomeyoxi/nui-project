@@ -25,7 +25,7 @@ const cartDemo = {
         } catch {
             // 瀏覽器若封鎖儲存，仍可查看預設版面。
         }
-        return this.temporary || { item: this.sample, receipt: null };
+        return this.temporary || { item: null, receipt: null };
     },
     save(state) {
         this.temporary = state;
