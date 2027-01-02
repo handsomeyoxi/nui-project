@@ -80,7 +80,8 @@ function renderDetail(code) {
   }).join("");
 
   const garments = info.garments.map(function (g) {
-    return '<div class="garment"><div class="placeholder" style="background:' + f.color + '"><span class="demo-tag">設計示例</span></div><p>' + g + "</p></div>";
+    const img = "images/garments/" + code + "-" + g.toLowerCase() + ".jpg";
+    return '<div class="garment"><div class="placeholder" style="background:' + f.color + " url(" + img + ') center / cover no-repeat"><span class="demo-tag">設計示例</span></div><p>' + g + "</p></div>";
   }).join("");
 
   document.getElementById("materialDetail").innerHTML =
