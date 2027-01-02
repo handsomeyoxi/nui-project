@@ -287,11 +287,8 @@ if (!completed.length) reviews.textContent = "目前沒有已完成的訂單。"
 
 switchPage();
 window.addEventListener("hashchange", switchPage);
-const observer = new ResizeObserver(drawFrame);
-observer.observe(account);
-observer.observe(menu);
 
-    const observer = new ResizeObserver(drawFrame);
-observer.observe(account);
-observer.observe(menu);
-})(); 
+const accountObserver = new ResizeObserver(drawFrame);
+accountObserver.observe(account);
+accountObserver.observe(menu);
+})();
