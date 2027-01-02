@@ -52,4 +52,5 @@ function showComplete() {
     });
 }
 
-window.addEventListener("pageshow", showComplete);
+showComplete();                                   
+window.addEventListener("pageshow", showComplete); 
