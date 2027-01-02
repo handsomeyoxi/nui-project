@@ -235,11 +235,3 @@ materialItems.forEach(function(item, index) {
     });
 
 });
-
-document.querySelectorAll(".slide").forEach(function (slide) {
-    slide.style.cursor = "pointer";
-    slide.addEventListener("click", function (event) {
-        if (event.target.closest("a")) return;
-        document.querySelector('.slide1 .slide-content a').click();
-    });
-});
