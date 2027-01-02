@@ -97,3 +97,13 @@ if (location.hostname === "htmlpreview.github.io") {
     setTimeout(scrollToHash, 800);
     window.addEventListener("hashchange", scrollToHash);
 }
+
+if (location.hostname === "htmlpreview.github.io" && window.navigation) {
+    navigation.addEventListener("navigate", event => {
+        const url = event.destination.url;
+        if (url.startsWith("https://raw.githubusercontent.com/") && event.cancelable) {
+            event.preventDefault();
+            setTimeout(() => { location.href = "https://htmlpreview.github.io/?" + url; });
+        }
+    });
+}
