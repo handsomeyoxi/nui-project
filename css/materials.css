@@ -33,3 +33,14 @@
   .material-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .detail-card, .detail-lower { grid-template-columns: 1fr; gap: 24px; }
 }
+
+.garment .placeholder {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.garment .placeholder:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  position: relative;
+  z-index: 2;
+}
