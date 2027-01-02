@@ -235,3 +235,15 @@ materialItems.forEach(function(item, index) {
     });
 
 });
+
+const slideItems = { slide1: "avant-8", slide2: "avant-7", slide3: "avant-6" };
+
+document.querySelectorAll(".slide").forEach(function (slide) {
+    slide.style.cursor = "pointer";
+    slide.addEventListener("click", function (event) {
+        if (event.target.closest("a")) return;
+        const name = Object.keys(slideItems).find(c => slide.classList.contains(c));
+        const gallery = document.querySelector(".slide1 .slide-content a").href;
+        location.href = gallery + "?item=" + slideItems[name];
+    });
+});
