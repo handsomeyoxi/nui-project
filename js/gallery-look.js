@@ -145,6 +145,6 @@
     if (e.target.tagName !== "IMG") return;
     open(e.target.getAttribute("src"), e.target.closest("figure").querySelector("h3").textContent);
   });
-})();
   const item = new URLSearchParams(location.search.split("?").pop()).get("item");
   if (item) document.querySelector(`#caseGrid img[src$="/${item}.jpg"]`)?.click();
+})();
