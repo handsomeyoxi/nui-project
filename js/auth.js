@@ -151,6 +151,17 @@
       });
     }
 
+    if (box) {
+      box.insertAdjacentHTML("afterbegin",
+        '<a href="cart.html" class="cart-link" aria-label="購物車" title="購物車">' +
+          '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+               'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>' +
+            '<path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/>' +
+          '</svg>' +
+        '</a>');
+    }
+    
     // 會員中心：顯示目前登入會員的編號與姓名
     const memberId = document.getElementById("member-id");
     if (memberId && user) {
