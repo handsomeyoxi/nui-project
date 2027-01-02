@@ -283,5 +283,31 @@
   <script src="js/product-data.js"></script>
   <script src="js/gallery-fill.js"></script>
   <script src="js/gallery-look.js"></script>
+  <script>
+  setTimeout(function () {
+      const url = decodeURIComponent(location.href);
+      const get = name => (url.match(new RegExp("[?&]" + name + "=([^&#?]+)")) || [])[1];
+
+      const show = get("show");
+      if (show) document.querySelector('#showFilter [data-show="' + show + '"]')?.click();
+
+      const type = get("type");
+      const select = document.querySelector("#typeFilter");
+      const option = type && [...select.options].find(o => o.text.includes(type));
+      if (option) {
+          select.value = option.value;
+          select.dispatchEvent(new Event("change"));
+      }
+
+
+      const names = { casual: "休閒", formal: "正式", avant: "前衛",
+                    street: "街頭", minimal: "極簡", japanese: "和" };
+      const style = names[get("style")];
+      if (style) {
+          [...document.querySelectorAll("#styleFilter button")]
+            .find(b => b.textContent.includes(style))?.click();
+      }
+  }, 300);
+  </script>
 </body>
 </html>
