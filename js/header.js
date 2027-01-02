@@ -79,3 +79,21 @@
 
     mobile.addEventListener("change", closeMenu);
 })();
+
+if (location.hostname === "htmlpreview.github.io") {
+    const pages = {
+        "support.html": { 訂購流程:"process", 尺寸測量指南:"size", 尺寸指南:"size", 布料選擇指南:"fabric",
+            設計圖片上傳指南:"upload", 報價說明:"price", 常見問題:"faq", 付款方式:"shipping",
+            配送資訊:"shipping", 退換貨政策:"return", 聯絡我們:"contact" },
+        "materials.html": { 棉:"cotton", 亞麻:"linen", 羊毛:"wool", 絲綢:"silk", 聚酯纖維:"polyester", 牛仔布:"denim" }
+    };
+    document.querySelectorAll("header .mega-menu a, footer a").forEach(a => {
+        for (const page in pages) {
+            const id = pages[page][a.textContent.trim()];
+            if (id) a.href = "https://htmlpreview.github.io/?" + new URL(page, document.baseURI).href + "#" + id;
+        }
+    });
+    const scrollToHash = () => document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    setTimeout(scrollToHash, 800);
+    window.addEventListener("hashchange", scrollToHash);
+}
