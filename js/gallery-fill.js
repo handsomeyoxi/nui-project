@@ -61,7 +61,7 @@
     if (p) a.href = "gallery.html?" + p;
   });
 
-  const q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(location.search.split("?").pop());
   let style = styles[q.get("style")] ? q.get("style") : "all";
   let show = ["featured","latest"].includes(q.get("show")) ? q.get("show") : "all";
   $("typeFilter").innerHTML = '<option value="all">全部類型</option>' +
