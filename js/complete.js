@@ -52,5 +52,12 @@ function showComplete() {
     });
 }
 
-showComplete();                                   
-window.addEventListener("pageshow", showComplete); 
+function startComplete() {
+    if (typeof cartDemo === "undefined") {
+        setTimeout(startComplete, 50);
+        return;
+    }
+    showComplete();
+}
+startComplete();
+window.addEventListener("pageshow", startComplete);
