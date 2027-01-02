@@ -247,3 +247,17 @@ document.querySelectorAll(".slide").forEach(function (slide) {
         location.href = gallery + "?item=" + slideItems[name];
     });
 });
+
+document.addEventListener("click", function (event) {
+  const btn = event.target.closest(".material-item");
+  if (!btn) return;
+
+  const codes = ["cotton", "linen", "wool", "silk", "denim", "polyester"];
+  const i = Array.from(document.querySelectorAll(".material-item")).indexOf(btn);
+
+  let url = "materials.html#" + codes[i];
+  if (location.hostname === "htmlpreview.github.io") {
+    url = location.origin + "/?" + new URL(url, document.baseURI).href;
+  }
+  location.href = url;
+});
