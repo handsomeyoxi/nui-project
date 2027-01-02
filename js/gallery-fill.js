@@ -55,7 +55,13 @@
     #caseGrid img{width:100%;aspect-ratio:3/4;object-fit:cover}
   </style>`);
 
-  const q = new URLSearchParams(location.href.split("?").pop().split("#")[0]);
+  const fix = {上衣:"type=top",褲子:"type=pants",外套:"type=outer",套裝作品:"type=suit",整體穿搭:"type=outfit",精選作品:"show=featured",最新作品:"show=latest"};
+  document.querySelectorAll("header .mega-menu a").forEach(a => {
+    const p = fix[a.textContent.trim()];
+    if (p) a.href = "gallery.html?" + p;
+  });
+
+  const q = new URLSearchParams(location.search);
   let style = styles[q.get("style")] ? q.get("style") : "all";
   let show = ["featured","latest"].includes(q.get("show")) ? q.get("show") : "all";
   $("typeFilter").innerHTML = '<option value="all">全部類型</option>' +
@@ -63,7 +69,7 @@
   if (types[q.get("type")]) $("typeFilter").value = q.get("type");
   $("styleFilter").innerHTML = [["all",["全部"]], ...Object.entries(styles)]
     .map(([v,s]) => `<button class="tab-btn" data-style="${v}">${s[0]}</button>`).join("");
-
+  
   function render() {
     const type = $("typeFilter").value;
     const list = works.filter(w =>
