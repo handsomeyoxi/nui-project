@@ -975,3 +975,15 @@ nav-item :hover .arrow {
         white-space: nowrap;
     }
 }
+
+@media (hover: hover) and (min-width: 901px) {
+  header .nav-item .mega-menu {
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0s 0.2s;
+  }
+  header .nav-item:hover .mega-menu,
+  header .nav-item:focus-within .mega-menu {
+    visibility: visible;
+    transition: opacity 0.2s 0.25s, visibility 0s 0.25s;
+  }
+}
