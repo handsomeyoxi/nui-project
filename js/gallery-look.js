@@ -78,20 +78,55 @@
   function open(src, title, back) {
     const [folder, file] = src.split("/").slice(-2);
     const id = file.replace(/\.\w+$/, "");
+
+    const typeNames = { top:"上衣", pants:"褲子", outer:"外套", suit:"套裝作品", outfit:"整體穿搭" };
+    const priceKey = { top:"T-Shirt", pants:"Pants", outer:"Jacket", suit:"Set-up" };
+    const styleNames = { casual:"休閒風格", formal:"正式服裝", avant:"前衛時尚", street:"街頭風格", minimal:"極簡風格", japanese:"和風設計" };
+
+    const fullTitle = back ? back.title : title;
+    const styleCode = Object.keys(styleNames).find(k => fullTitle.startsWith(styleNames[k]));
+    const typeName = typeNames[folder] || "整體穿搭";
+
+    const pieces = looks[id] || [];
+    const priced = priceKey[folder] ? [folder] : pieces.map(f => f.split("/")[0]);
+
     const [intro, material, care] = details[id] || defaults[folder] || styleDefault;
-    const parts = (looks[id] || []).map(f =>
+    const text = details[id] || !styleCode ? intro : `${STYLE_INFO[styleCode].desc}${intro}`;
+    const firstFabric = { suit:"wool", outer:"wool" }[folder] || "cotton";
+
+    const parts = pieces.map(f =>
       `<figure data-part="${f}" tabindex="0"><img src="images/gallery/${f}" alt="${names[f.split("/")[0]]}" onerror="this.parentElement.remove()">${names[f.split("/")[0]]}</figure>`).join("");
     box.innerHTML = `<div class="detail">
         <img src="${src}" alt="${title}">
         <div class="text">
           <h2>${title}</h2>
-          <dl><dt>產品介紹</dt><dd>${intro}</dd><dt>建議材質</dt><dd>${material}</dd><dt>清洗保養</dt><dd>${care}</dd></dl>
+          <dl>
+            <dt>風格</dt><dd>${styleCode ? styleNames[styleCode] : "通用款"}</dd>
+            <dt>服裝類型</dt><dd>${typeName}</dd>
+            <dt>布料</dt><dd><select id="lookFabric" aria-label="選擇布料">${FABRICS.map(f =>
+              `<option value="${f.code}" ${f.code === firstFabric ? "selected" : ""}>${f.name}（${f.extra ? "+NT$" + f.extra.toLocaleString() : "不加價"}）</option>`).join("")}</select>
+              <br><small>參考建議：${material}</small></dd>
+            <dt>預估價格</dt><dd><strong id="lookPrice"></strong><br><small>實際金額以設計確認後為準。</small></dd>
+            <dt>產品介紹</dt><dd>${text}</dd>
+            <dt>清洗保養</dt><dd>${care}</dd>
+          </dl>
           ${parts ? `<h3>這套包含</h3><div class="parts">${parts}</div>` : ""}
           <p><small>圖片為設計示例，材質以實際訂製內容為準。</small></p>
           <a href="materials.html">認識布料</a> ・ <a href="customize.html">開始客製化</a><br>
           ${back ? `<button type="button" data-act="back">返回整套</button>` : ""}<button type="button" data-act="close">關閉</button>
         </div>
       </div>`;
+
+    const select = box.querySelector("#lookFabric");
+    const updatePrice = () => {
+      const extra = FABRICS.find(f => f.code === select.value).extra;
+      const total = priced.reduce((sum, t) => sum + CLOTHING_PRICES[priceKey[t]] + extra, 0);
+      box.querySelector("#lookPrice").textContent =
+        "NT$" + total.toLocaleString() + (priced.length > 1 ? `（${priced.length} 件合計）` : "");
+    };
+    select.onchange = updatePrice;
+    updatePrice();
+
     box.onclick = e => {
       const part = e.target.closest("[data-part]");
       if (part) open("images/gallery/" + part.dataset.part, names[part.dataset.part.split("/")[0]], { src, title });
@@ -99,6 +134,7 @@
       else if (e.target === box || e.target.dataset.act === "close") box.close();
     };
     box.onkeydown = e => { if (e.key === "Enter" && e.target.dataset.part) e.target.click(); };
+    box.style.margin = "auto"; // 彈窗置中
     if (!box.open) box.showModal();
   }
 
